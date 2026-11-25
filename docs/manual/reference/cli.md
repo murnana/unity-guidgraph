@@ -8,10 +8,28 @@
 
 ### 必要なもの
 
-- インストーラーで入れた `guidgraph`、またはソースと **.NET 10 SDK** が必要です。ソースの取得と SDK の準備は [claude-code-setup.md](claude-code-setup.md) の手順1と2を見てください。
+- インストーラーで入れた `guidgraph`、またはソースと **.NET 10 SDK** が必要です。ソースを使う場合の準備は、下の「ソースの準備」を見てください。
 - 解析対象は **Assets/ フォルダを持つ Unity プロジェクト**である必要があります(なければ `analyze` はエラーで終了します)。
 - Unity 側の Asset Serialization は **Force Text** を推奨します。Force Text でないアセットの中身は調べられません([limitations.md](../limitations.md) 参照)。
 - パッケージ由来の GUID(URP、TextMesh Pro など)まで解決したい場合は、対象プロジェクトを一度 Unity で開いて `Library/PackageCache` を生成しておいてください。なくても動作しますが、パッケージ GUID が Unresolved 扱いになります。
+
+### ソースの準備
+
+インストーラーで入れた場合は、必要ありません。会社や学校のパソコンでは、ソフトを入れる前に管理者の許可を得てください。
+
+1. Git(ソースを取得するソフト)を入れておきます。
+2. ソースを取得します。【要確認:公開後に使うブランチ】
+
+   ```sh
+   git clone https://github.com/murnana/unity-guidgraph.git
+   ```
+
+3. [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)(プログラムを組み立てる道具)を入れます。
+4. 次の命令で、`10.` で始まる番号が表示されることを確認します。
+
+   ```sh
+   dotnet --version
+   ```
 
 ### 命令の実行のしかた
 

@@ -17,7 +17,15 @@
 登録の手順は、使い方に合わせて次のどちらかを見てください。
 
 - プラグインを使う場合:[claude-code-plugin.md](claude-code-plugin.md)
-- ソースから使う場合:[claude-code-setup.md](claude-code-setup.md) の手順5
+- ソースから使う場合:下の命令を使います
+
+ソースから使う場合は、先にソースを準備します([cli.md](cli.md) の「ソースの準備」)。次に、調べる Unity プロジェクトのフォルダへ移動し、命令を1行で入力します。`<` と `>` で囲んだ部分は、記号ごと置き換えます。場所はすべて絶対パスで書き、`~` は使いません。【要確認:Windows の PowerShell での動き】
+
+```sh
+claude mcp add guidgraph -- dotnet run --project "<ソースのフォルダ>/src/Analyzer" -- serve --db "<graph.db>" --project "<Unity プロジェクト>"
+```
+
+登録できたことは `claude mcp list` で確認します。登録は `claude mcp remove guidgraph` で消せます。起動時に `dotnet` が見つからない場合は、命令の `dotnet` を絶対パスにして登録し直します。
 
 `serve` の `--project` は省略できます(下の「グラフの鮮度」を参照)。
 

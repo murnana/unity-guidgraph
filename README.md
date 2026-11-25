@@ -46,7 +46,6 @@ claude mcp add guidgraph -- dotnet run --project <このリポジトリ>/src/Ana
 
 | ドキュメント | 内容 |
 |---|---|
-| [docs/manual/reference/claude-code-setup.md](docs/manual/reference/claude-code-setup.md) | チェックアウトから Claude Code で使えるまでの通し手順 |
 | [docs/manual/reference/cli.md](docs/manual/reference/cli.md) | セットアップとCLIコマンドリファレンス、差分更新の仕組み |
 | [docs/manual/reference/mcp-server.md](docs/manual/reference/mcp-server.md) | MCPサーバーのセットアップとツールのリファレンス |
 | [docs/manual/reference/claude-code-plugin.md](docs/manual/reference/claude-code-plugin.md) | Claude Code プラグインで MCP サーバーを自動登録する手順 |
