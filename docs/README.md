@@ -29,18 +29,18 @@ Unityプロジェクト
 
 | ドキュメント | 内容 |
 |---|---|
-| [manual/claude-code-setup.md](manual/claude-code-setup.md) | チェックアウトから Claude Code で使えるまでの通し手順(SDK 準備 → 解析 → MCP 登録 → 運用) |
-| [manual/cli.md](manual/cli.md) | セットアップと CLI コマンドリファレンス(`analyze` / `report` / `export` / `serve`)、差分更新の仕組み |
-| [manual/mcp-server.md](manual/mcp-server.md) | MCP サーバーのセットアップと 11 ツールのリファレンス、活用パターン |
-| [manual/claude-code-plugin.md](manual/claude-code-plugin.md) | Claude Code プラグインで MCP サーバーを自動登録する手順(環境変数の説明を含む) |
-| [manual/schema.md](manual/schema.md) | SQLite スキーマ、ref_kind 一覧、sqlite3 で直接引くクエリ例 |
-| [manual/memory-jsonl.md](manual/memory-jsonl.md) | `export` が書き出す memory.jsonl のフォーマット仕様 |
+| [manual/reference/claude-code-setup.md](manual/reference/claude-code-setup.md) | チェックアウトから Claude Code で使えるまでの通し手順(SDK 準備 → 解析 → MCP 登録 → 運用) |
+| [manual/reference/cli.md](manual/reference/cli.md) | セットアップと CLI コマンドリファレンス(`analyze` / `report` / `export` / `serve`)、差分更新の仕組み |
+| [manual/reference/mcp-server.md](manual/reference/mcp-server.md) | MCP サーバーのセットアップと 11 ツールのリファレンス、活用パターン |
+| [manual/reference/claude-code-plugin.md](manual/reference/claude-code-plugin.md) | Claude Code プラグインで MCP サーバーを自動登録する手順(環境変数の説明を含む) |
+| [manual/reference/schema.md](manual/reference/schema.md) | SQLite スキーマ、ref_kind 一覧、sqlite3 で直接引くクエリ例 |
+| [manual/reference/memory-jsonl.md](manual/reference/memory-jsonl.md) | `export` が書き出す memory.jsonl のフォーマット仕様 |
 | [manual/limitations.md](manual/limitations.md) | 既知の制約と近似 — 「グラフに出ないもの」の一覧 |
 
-- **使いはじめる** → [manual/cli.md](manual/cli.md) のセットアップ節からどうぞ
-- **Claude Code で使えるようにしたい(チェックアウト直後から)** → [manual/claude-code-setup.md](manual/claude-code-setup.md)
-- **Claude Code などの AI エージェントから使う** → [manual/mcp-server.md](manual/mcp-server.md)
-- **SQL で自由に分析したい** → [manual/schema.md](manual/schema.md)
+- **使いはじめる** → [manual/reference/cli.md](manual/reference/cli.md) のセットアップ節からどうぞ
+- **Claude Code で使えるようにしたい(チェックアウト直後から)** → [manual/reference/claude-code-setup.md](manual/reference/claude-code-setup.md)
+- **Claude Code などの AI エージェントから使う** → [manual/reference/mcp-server.md](manual/reference/mcp-server.md)
+- **SQL で自由に分析したい** → [manual/reference/schema.md](manual/reference/schema.md)
 - **「この参照が出てこないのはなぜ?」** → [manual/limitations.md](manual/limitations.md)
 
 ## 開発記録([development/](development/))

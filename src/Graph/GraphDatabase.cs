@@ -12,7 +12,7 @@ public sealed record UnresolvedGuidInfo(
 
 /// <summary>
 /// The SQLite graph store (Phase 1e): owns the connection, creates the schema
-/// (documented in docs/manual/schema.md), hands out a <see cref="GraphWriter"/> for bulk writes,
+/// (documented in docs/manual/reference/schema.md), hands out a <see cref="GraphWriter"/> for bulk writes,
 /// and answers the queries behind the report command.
 /// </summary>
 public sealed class GraphDatabase : IDisposable

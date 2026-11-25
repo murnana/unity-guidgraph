@@ -160,7 +160,7 @@ WHERE e.from_guid = (SELECT guid FROM assets WHERE path = 'Assets/Prefabs/House.
 
 **未参照プレハブ(Assets 配下、どこからも参照されていない .prefab):**
 
-結果に出ても、削除してよいとは限りません([limitations.md](limitations.md))。プロジェクトのフォルダ全体をコピーし、削除後に Unity で動作を確認してください。
+結果に出ても、削除してよいとは限りません([limitations.md](../limitations.md))。プロジェクトのフォルダ全体をコピーし、削除後に Unity で動作を確認してください。
 
 ```sql
 SELECT p.path

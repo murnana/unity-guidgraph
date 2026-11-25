@@ -115,7 +115,7 @@ erDiagram
 | `to_guid` | TEXT | | 外部参照の GUID。NULL は同一ファイル内の参照 |
 | `to_file_id` | INTEGER | 非 NULL | 参照先の fileID |
 | `property_path` | TEXT | 非 NULL | `m_Script`、`m_Materials[0]`、`m_Modifications[3].target` など |
-| `ref_kind` | TEXT | 非 NULL | `uses_script` / `source_prefab` / `prefab_instance` / `generic` など（一覧は `docs/manual/schema.md`） |
+| `ref_kind` | TEXT | 非 NULL | `uses_script` / `source_prefab` / `prefab_instance` / `generic` など（一覧は `docs/manual/reference/schema.md`） |
 
 インデックス: `idx_refs_from_object(from_object_id)`、`idx_refs_to_guid(to_guid)`。
 

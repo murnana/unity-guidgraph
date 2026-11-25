@@ -1,6 +1,6 @@
 # データベース定義
 
-GuidGraph が使う SQLite データベースの定義です。ユーザー向けの説明は `docs/manual/schema.md` にあります。ここでは、実装（`src/Graph/GraphDatabase.cs`）に合わせてまとめます。
+GuidGraph が使う SQLite データベースの定義です。ユーザー向けの説明は `docs/manual/reference/schema.md` にあります。ここでは、実装（`src/Graph/GraphDatabase.cs`）に合わせてまとめます。
 
 | データベース | 状態 | 役割 | 定義 |
 |---|---|---|---|

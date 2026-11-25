@@ -42,7 +42,7 @@ dotnet run --project src/Analyzer -- analyze <unity-project-path> --db graph.db
 
 - 配布されるのは外部 marketplace([murnana/murnana-claude-code-plugin](https://github.com/murnana/murnana-claude-code-plugin))経由です。プラグインを更新したら、marketplace 側の `guidgraph` エントリの `version` と `source.sha` もリリース時に更新する必要があります(別リポジトリでの作業です)。手順は [docs/development/release.md](docs/development/release.md) の「marketplace のエントリを更新する」を参照してください。
 - `plugin.json` に `version` を書かないでください。Claude Code は `plugin.json` の `version` を marketplace のエントリより優先するため、書くとアーリーアクセス版(`develop` 追従)がその値に固定されます。`version` は marketplace のエントリにだけ書きます。
-- 導入手順([docs/manual/claude-code-plugin.md](docs/manual/claude-code-plugin.md))は、プラグインの挙動や前提を変えたときに同じ PR で更新します。
+- 導入手順([docs/manual/reference/claude-code-plugin.md](docs/manual/reference/claude-code-plugin.md))は、プラグインの挙動や前提を変えたときに同じ PR で更新します。
 
 ## 依存パッケージを更新するとき
 

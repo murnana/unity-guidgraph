@@ -2,7 +2,7 @@
 
 `serve` コマンドは、グラフ DB を [Model Context Protocol](https://modelcontextprotocol.io)(stdio トランスポート)で公開します。Claude Code などの MCP クライアントから、Unity プロジェクトの参照関係を調べられます。
 
-この文書は、開発の知識がある人向けの仕様です。ここに書くツールは Claude Code が呼び出すもので、利用者は日本語で質問します。初めて使う場合は入門マニュアル([Windows 版](getting-started-windows.md) / [macOS 版](getting-started-macos.md))を読んでください。
+この文書は、開発の知識がある人向けの仕様です。ここに書くツールは Claude Code が呼び出すもので、利用者は日本語で質問します。初めて使う場合は入門マニュアル([Windows 版](../getting-started-windows.md) / [macOS 版](../getting-started-macos.md))を読んでください。
 
 **質問すると、調べた結果(ファイル名、コード内の説明文など)が AI サービスへ送られます。仕事のプロジェクトでは、先に責任者の許可を得てください。**
 
@@ -99,7 +99,7 @@ search_nodes(query = "", type = null, source = null, unreferenced = false, limit
 
 - `type` を付けると、そのアセットの種類(`Prefab`、`Script` など。大文字小文字無視)だけに絞ります。`query` を空にすると、その種類の一覧になります
 - `source` を付けると、出どころ(`Assets` / `Packages` / `PackageCache` / `ProjectSettings` / `BuiltIn` / `Unresolved`)で絞ります
-- `unreferenced: true` で、**どのアセットからも参照されていない**ものだけを返します(`corresponding_source` は参照に数えません)。未使用アセットの候補探しに使います。グラフに見えない参照(文字列を組み立てたロードなど)は考慮できない点にご注意ください([limitations.md](limitations.md))
+- `unreferenced: true` で、**どのアセットからも参照されていない**ものだけを返します(`corresponding_source` は参照に数えません)。未使用アセットの候補探しに使います。グラフに見えない参照(文字列を組み立てたロードなど)は考慮できない点にご注意ください([limitations.md](../limitations.md))
 
 `limit` に指定できる値は 1–100 です。範囲外の値は、近い方の端の値になります。`_` や `%` は検索文字列としてそのまま扱われます(LIKE ワイルドカードとして解釈されません)。
 
@@ -286,7 +286,7 @@ list_unresolved(limit = 20)
 
 ## 活用パターン
 
-**ファイルを削除する前に**:結果が 0 件でも、使われていないとは限りません([limitations.md](limitations.md))。プロジェクトのフォルダ全体をコピーし、削除後に Unity で動作を確認してください。
+**ファイルを削除する前に**:結果が 0 件でも、使われていないとは限りません([limitations.md](../limitations.md))。プロジェクトのフォルダ全体をコピーし、削除後に Unity で動作を確認してください。
 
 | 知りたいこと | ツール |
 |---|---|

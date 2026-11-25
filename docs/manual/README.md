@@ -34,9 +34,9 @@ GuidGraph は、Unity プロジェクトのファイル同士の参照関係を�
 
 | やりたいこと | 文書 |
 |---|---|
-| プラグイン(Claude Code に追加する機能)の動きと設定を知る | [claude-code-plugin.md](claude-code-plugin.md) |
-| プログラムを自分で組み立てて、Claude Code に登録する | [claude-code-setup.md](claude-code-setup.md) |
-| Claude Code を使わず、命令で調べる | [cli.md](cli.md) |
-| Claude Code が使う機能(MCP のツール)の仕様を知る | [mcp-server.md](mcp-server.md) |
-| 調べた結果のファイルを SQL で調べる | [schema.md](schema.md) |
-| `export` 命令が書き出す memory.jsonl の形式を知る | [memory-jsonl.md](memory-jsonl.md) |
+| プラグイン(Claude Code に追加する機能)の動きと設定を知る | [claude-code-plugin.md](reference/claude-code-plugin.md) |
+| プログラムを自分で組み立てて、Claude Code に登録する | [claude-code-setup.md](reference/claude-code-setup.md) |
+| Claude Code を使わず、命令で調べる | [cli.md](reference/cli.md) |
+| Claude Code が使う機能(MCP のツール)の仕様を知る | [mcp-server.md](reference/mcp-server.md) |
+| 調べた結果のファイルを SQL で調べる | [schema.md](reference/schema.md) |
+| `export` 命令が書き出す memory.jsonl の形式を知る | [memory-jsonl.md](reference/memory-jsonl.md) |

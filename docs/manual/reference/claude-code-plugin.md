@@ -2,7 +2,7 @@
 
 `unity-guidgraph` プラグイン(Claude Code に追加する機能)の動きと設定を説明します。命令の入力に慣れた人向けです。このプラグインを入れると、Claude Code から GuidGraph を使えます。調べた結果のファイル(グラフ、`graph.db`)は、初回の起動時に自動で作られます。使える機能は [mcp-server.md](mcp-server.md) のとおりです。
 
-初めて入れる場合は、入門マニュアル([Windows 版](getting-started-windows.md) / [macOS 版](getting-started-macos.md))の手順で入れてください。
+初めて入れる場合は、入門マニュアル([Windows 版](../getting-started-windows.md) / [macOS 版](../getting-started-macos.md))の手順で入れてください。
 
 ## 入れる前に確認してください
 
@@ -109,7 +109,7 @@ node "$script" --update --data-dir ~/.claude/plugins/data/unity-guidgraph-murnan
 - 「UI フォルダのプレハブが使っているスクリプトは?」
 - 「どこからも参照されていないプレハブは?」
 
-結果に出なくても、使われていないとは限りません([limitations.md](limitations.md))。
+結果に出なくても、使われていないとは限りません([limitations.md](../limitations.md))。
 
 コード内の説明文が検索できないという警告が出た場合は、グラフが古い形式です。「グラフを更新して」と入力すると、作り直されます。
 

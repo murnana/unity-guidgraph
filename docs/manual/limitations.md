@@ -73,8 +73,8 @@ Unity の保存形式が「Force Text」でない場合は、多くの参照が�
 
 ## クエリ・エクスポート層
 
-- `corresponding_source` エッジ(prefab の `m_CorrespondingSourceObject`)は件数が膨大なため、**MCP ツールと jsonl エクスポートからは除外**されています。SQLite の refs テーブルには残っているため、必要な場合は直接調べてください([schema.md](schema.md))。
-- MCP ツールのリストは件数の上限(多くは 200 件、`search_nodes` は 100 件)で打ち切られます(`truncated: true`。[mcp-server.md](mcp-server.md) の「共通の出力仕様」)。全件が必要な場合は SQLite を直接調べてください。
+- `corresponding_source` エッジ(prefab の `m_CorrespondingSourceObject`)は件数が膨大なため、**MCP ツールと jsonl エクスポートからは除外**されています。SQLite の refs テーブルには残っているため、必要な場合は直接調べてください([schema.md](reference/schema.md))。
+- MCP ツールのリストは件数の上限(多くは 200 件、`search_nodes` は 100 件)で打ち切られます(`truncated: true`。[mcp-server.md](reference/mcp-server.md) の「共通の出力仕様」)。全件が必要な場合は SQLite を直接調べてください。
 
 ## 未解決 GUID は「エラー」ではありません
 

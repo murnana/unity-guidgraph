@@ -1,6 +1,6 @@
 # CLI リファレンス
 
-命令を入力して GuidGraph を使う方法です。開発の知識がある人向けです。初めて使う場合は入門マニュアル([Windows 版](getting-started-windows.md) / [macOS 版](getting-started-macos.md))を読んでください。
+命令を入力して GuidGraph を使う方法です。開発の知識がある人向けです。初めて使う場合は入門マニュアル([Windows 版](../getting-started-windows.md) / [macOS 版](../getting-started-macos.md))を読んでください。
 
 この文書の言葉:「GUID」は Unity がファイルごとに付ける番号です。「stdio」は標準の入出力を使うつなぎ方です。「JSONL」は1行に1つの JSON を書く形式です。
 
@@ -10,7 +10,7 @@
 
 - インストーラーで入れた `guidgraph`、またはソースと **.NET 10 SDK** が必要です。ソースの取得と SDK の準備は [claude-code-setup.md](claude-code-setup.md) の手順1と2を見てください。
 - 解析対象は **Assets/ フォルダを持つ Unity プロジェクト**である必要があります(なければ `analyze` はエラーで終了します)。
-- Unity 側の Asset Serialization は **Force Text** を推奨します。Force Text でないアセットの中身は調べられません([limitations.md](limitations.md) 参照)。
+- Unity 側の Asset Serialization は **Force Text** を推奨します。Force Text でないアセットの中身は調べられません([limitations.md](../limitations.md) 参照)。
 - パッケージ由来の GUID(URP、TextMesh Pro など)まで解決したい場合は、対象プロジェクトを一度 Unity で開いて `Library/PackageCache` を生成しておいてください。なくても動作しますが、パッケージ GUID が Unresolved 扱いになります。
 
 ### 命令の実行のしかた
@@ -163,7 +163,7 @@ macOS では、命令に直接書くこともできます。
 guidgraph search --db graph.db --query '{"from": {"keywords": ["ボス", "boss"], "types": ["Script"]}, "steps": [{"direction": "in", "kinds": ["uses_script"], "types": ["Prefab"]}]}'
 ```
 
-上の `query.json` の例は、どこからも参照されていないプレハブを探します。結果に出ても、削除してよいとは限りません([limitations.md](limitations.md))。
+上の `query.json` の例は、どこからも参照されていないプレハブを探します。結果に出ても、削除してよいとは限りません([limitations.md](../limitations.md))。
 
 MCP の `search` ツールと**同じ機能**を CLI から使います。クエリは MCP ツールの引数と同じ形の JSON(`from` / `steps` / `unreferenced` / `limit` / `relax`)で、出力も同じ JSON(人が読みやすいよう字下げ付き、UTF-8)です。クエリと結果の詳細は [mcp-server.md の search](mcp-server.md#search--オントロジー検索種類関係名前意味) をご覧ください。
 

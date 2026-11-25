@@ -1,6 +1,6 @@
 # Claude Code セットアップガイド(ソースから)
 
-プログラムのもと(ソース)を取得して組み立て、Claude Code に登録する手順です。開発の知識がある人向けです。通常は入門マニュアル([Windows 版](getting-started-windows.md) / [macOS 版](getting-started-macos.md))の方法を使ってください。
+プログラムのもと(ソース)を取得して組み立て、Claude Code に登録する手順です。開発の知識がある人向けです。通常は入門マニュアル([Windows 版](../getting-started-windows.md) / [macOS 版](../getting-started-macos.md))の方法を使ってください。
 
 命令の詳細は [cli.md](cli.md)、機能の仕様は [mcp-server.md](mcp-server.md) にあります。
 
@@ -8,7 +8,7 @@
 
 - **情報の送信**:質問すると、調べた結果(ファイル名、コード内の説明文など)が AI サービスへ送られます。仕事のプロジェクトでは、先に責任者の許可を得てください。
 - 会社や学校のパソコンでは、ソフトを入れる前に管理者の許可を得てください。
-- Claude Code を入れて、ログインしておきます(入門マニュアル([Windows 版](getting-started-windows.md) / [macOS 版](getting-started-macos.md))の手順2から4)。
+- Claude Code を入れて、ログインしておきます(入門マニュアル([Windows 版](../getting-started-windows.md) / [macOS 版](../getting-started-macos.md))の手順2から4)。
 - Git(ソースを取得するソフト)を入れておきます。
 - 対応する環境は Windows と macOS です。Linux には対応していません。
 
@@ -86,7 +86,7 @@ dotnet build
 
 エラーが表示されずに終われば、次に進みます。追加の設定は必要ありません。
 
-テストを実行する場合は `dotnet test` を使います。実際の Unity プロジェクトを使うテストは、材料のファイルを含めていないため省かれます([fixtures.md](../development/fixtures.md))。
+テストを実行する場合は `dotnet test` を使います。実際の Unity プロジェクトを使うテストは、材料のファイルを含めていないため省かれます([fixtures.md](../../development/fixtures.md))。
 
 ## 4. グラフを作る
 
@@ -209,7 +209,7 @@ claude mcp remove guidgraph
 | `not a readable guidgraph database` と表示される | `--db` に、このツールで作ったものではないファイルか、読み取れないファイル(壊れている、ほかのプログラムが使用中)を指定しています。場所を確認します。壊れたグラフを作り直す場合は、そのファイルを自分で削除してから実行します |
 | ファイルが `not_found` になる | グラフが古いか、別のプロジェクトを指定しています。手順4を実行し直します |
 | パッケージのファイルが「未解決」になる | 対象を Unity で一度開いてから、次を実行します。`dotnet run --project "<guidgraph>/src/Analyzer" -- analyze "<unity-project>" --db "<graph.db>" --full` |
-| あるはずの参照が出ない | [limitations.md](limitations.md) を確認します |
+| あるはずの参照が出ない | [limitations.md](../limitations.md) を確認します |
 
 直らない場合は、[Issues](https://github.com/murnana/unity-guidgraph/issues) で報告できます。報告は誰でも読めるため、仕事の情報は書かないでください。
 

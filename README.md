@@ -10,7 +10,7 @@ Unityプロジェクトを解析して依存関係グラフをSQLiteに構築す
 
 - **アセット層**: シーン / プレハブ / マテリアル等のYAML、.meta、ProjectSettings、shadergraph等のJSON埋め込み参照、Addressablesグループ
 - **コード層**: C#をRoslynで構文解析します — 継承、シリアライズフィールド、GetComponent、Resources.Load / Addressables.Loadのリテラルキー等
-- 参照は18種のref_kindに分類され、SQLiteに1参照=1行で入ります(→ [docs/manual/schema.md](docs/manual/schema.md))
+- 参照は18種のref_kindに分類され、SQLiteに1参照=1行で入ります(→ [docs/manual/reference/schema.md](docs/manual/reference/schema.md))
 
 ## 使い方
 
@@ -22,7 +22,7 @@ dotnet run --project src/Analyzer -- export --db graph.db --jsonl out.jsonl   # 
 dotnet run --project src/Analyzer -- serve --db graph.db                      # MCPサーバー(stdio)
 ```
 
-`dotnet` がPATHにない場合は `export PATH="$HOME/.dotnet:$PATH"` を実行してください。詳細は [docs/manual/cli.md](docs/manual/cli.md) をご覧ください。
+`dotnet` がPATHにない場合は `export PATH="$HOME/.dotnet:$PATH"` を実行してください。詳細は [docs/manual/reference/cli.md](docs/manual/reference/cli.md) をご覧ください。
 
 `dotnet` なしで使う場合は、[Releases](../../releases)のインストーラーを使えます(`guidgraph` コマンドがPATHに入ります)。Windowsは `.msi`、macOSは `.pkg`(Apple Silicon の `osx-arm64` のみ。Intel Mac 向けは配布していません)です。いずれも未署名のため、初回はSmartScreen / Gatekeeperの警告が出ます。
 
@@ -30,7 +30,7 @@ dotnet run --project src/Analyzer -- serve --db graph.db                      # 
 
 ### Claude Code プラグイン
 
-インストーラーで `guidgraph` を入れたうえで、Claude Code プラグインを使うと MCP サーバーが自動で登録されます(`claude mcp add` 不要)。導入手順と使用する環境変数は [docs/manual/claude-code-plugin.md](docs/manual/claude-code-plugin.md) をご覧ください。
+インストーラーで `guidgraph` を入れたうえで、Claude Code プラグインを使うと MCP サーバーが自動で登録されます(`claude mcp add` 不要)。導入手順と使用する環境変数は [docs/manual/reference/claude-code-plugin.md](docs/manual/reference/claude-code-plugin.md) をご覧ください。
 
 ### MCPサーバー
 
@@ -40,18 +40,18 @@ dotnet run --project src/Analyzer -- serve --db graph.db                      # 
 claude mcp add guidgraph -- dotnet run --project <このリポジトリ>/src/Analyzer -- serve --db <graph.dbのパス>
 ```
 
-ツールは11あります(`find_references` / `impact_analysis` / `get_neighbors` / `search_nodes` / `list_unresolved` / `search` / `describe_ontology` / `list_folders` / `summarize_project` / `expanded_count` / `unreachable`)。`search` は、アセットの種類(Scene / Prefab / Script …)と参照の種類(`uses_script` / `inherits` …)の連鎖に、ファイル名・フォルダー名・C# の XML ドキュメントコメントの手がかりを組み合わせたオントロジー検索で、CLI の `search` コマンドからも同じものを使えます。アセット名はプロジェクト相対パス・(一意な)ファイル名・GUIDのいずれでも指定できます。ツール呼び出しごとにDBを読み直すため、`analyze` でグラフを作り直せばサーバー再起動なしで反映されます。詳細は [docs/manual/mcp-server.md](docs/manual/mcp-server.md) をご覧ください。
+ツールは11あります(`find_references` / `impact_analysis` / `get_neighbors` / `search_nodes` / `list_unresolved` / `search` / `describe_ontology` / `list_folders` / `summarize_project` / `expanded_count` / `unreachable`)。`search` は、アセットの種類(Scene / Prefab / Script …)と参照の種類(`uses_script` / `inherits` …)の連鎖に、ファイル名・フォルダー名・C# の XML ドキュメントコメントの手がかりを組み合わせたオントロジー検索で、CLI の `search` コマンドからも同じものを使えます。アセット名はプロジェクト相対パス・(一意な)ファイル名・GUIDのいずれでも指定できます。ツール呼び出しごとにDBを読み直すため、`analyze` でグラフを作り直せばサーバー再起動なしで反映されます。詳細は [docs/manual/reference/mcp-server.md](docs/manual/reference/mcp-server.md) をご覧ください。
 
 ## ドキュメント
 
 | ドキュメント | 内容 |
 |---|---|
-| [docs/manual/claude-code-setup.md](docs/manual/claude-code-setup.md) | チェックアウトから Claude Code で使えるまでの通し手順 |
-| [docs/manual/cli.md](docs/manual/cli.md) | セットアップとCLIコマンドリファレンス、差分更新の仕組み |
-| [docs/manual/mcp-server.md](docs/manual/mcp-server.md) | MCPサーバーのセットアップとツールのリファレンス |
-| [docs/manual/claude-code-plugin.md](docs/manual/claude-code-plugin.md) | Claude Code プラグインで MCP サーバーを自動登録する手順 |
-| [docs/manual/schema.md](docs/manual/schema.md) | SQLiteスキーマ、ref_kind一覧、sqlite3で直接引くクエリ例 |
-| [docs/manual/memory-jsonl.md](docs/manual/memory-jsonl.md) | `export` が書き出す memory.jsonl のフォーマット仕様 |
+| [docs/manual/reference/claude-code-setup.md](docs/manual/reference/claude-code-setup.md) | チェックアウトから Claude Code で使えるまでの通し手順 |
+| [docs/manual/reference/cli.md](docs/manual/reference/cli.md) | セットアップとCLIコマンドリファレンス、差分更新の仕組み |
+| [docs/manual/reference/mcp-server.md](docs/manual/reference/mcp-server.md) | MCPサーバーのセットアップとツールのリファレンス |
+| [docs/manual/reference/claude-code-plugin.md](docs/manual/reference/claude-code-plugin.md) | Claude Code プラグインで MCP サーバーを自動登録する手順 |
+| [docs/manual/reference/schema.md](docs/manual/reference/schema.md) | SQLiteスキーマ、ref_kind一覧、sqlite3で直接引くクエリ例 |
+| [docs/manual/reference/memory-jsonl.md](docs/manual/reference/memory-jsonl.md) | `export` が書き出す memory.jsonl のフォーマット仕様 |
 | [docs/manual/limitations.md](docs/manual/limitations.md) | 既知の制約と近似 — 「グラフに出ないもの」の一覧 |
 
 開発者向け: 実装の詳細は [docs/development/internals.md](docs/development/internals.md)、テストフィクスチャの扱いは [docs/development/fixtures.md](docs/development/fixtures.md) をご覧ください。
