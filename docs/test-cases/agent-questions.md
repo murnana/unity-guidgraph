@@ -8,8 +8,6 @@ AI エージェント（Claude Code）に実際に聞く質問です。グラフ
 - グラフありは `--mcp-config <guidgraph の serve を登録した JSON> --allowedTools "mcp__guidgraph__*"` を足します。グラフなしは `--allowedTools Read,Glob,Grep` を足します。
 - トークン数は、結果の JSON の `usage`（input + output + cache read + cache creation）の合計です。ターン数は `num_turns` です。
 
-（[../development/benchmark.md](../development/benchmark.md) は、`sqlite3` で直接引く形の過去の測定で、条件が異なります。）
-
 前提: サンプルプロジェクト（Fantasy Kingdom in Unity 6 | URP。[../development/fixtures.md](../development/fixtures.md)）を `analyze` した graph.db。質問の文面は固定し、プロジェクトの内容が変わったときは期待する答えを `graph.db` から確かめ直します。
 
 | ID | 分類 | 質問 | 期待する答え | 主に使うツール |
