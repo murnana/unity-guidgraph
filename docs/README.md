@@ -47,6 +47,7 @@ Unityプロジェクト
 
 | ドキュメント | 内容 |
 |---|---|
+| [development/setup.md](development/setup.md) | 開発環境のセットアップ — ソースの取得、ビルド、テスト、Claude Code への登録 |
 | [development/internals.md](development/internals.md) | 実装メモ — Unity のファイル形式の癖と、パーサー・差分更新の設計上の事実(英語) |
 | [development/fixtures.md](development/fixtures.md) | テストフィクスチャの用意の仕方(リポジトリには同梱していません) |
 | [development/benchmark.md](development/benchmark.md) | 効果測定の方法と結果 |

@@ -10,6 +10,8 @@ GuidGraph への貢献を歓迎します。参加にあたっては [行動規�
 
 ## 開発環境
 
+ソースの取得から Claude Code への登録までの手順は [docs/development/setup.md](docs/development/setup.md) にあります。
+
 - .NET 10 SDK(`dotnet` が PATH にない場合は `export PATH="$HOME/.dotnet:$PATH"`)
 - Unity Editor は不要です。Unity のファイルは直接パースします。
 

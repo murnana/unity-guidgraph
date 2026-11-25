@@ -53,7 +53,7 @@ claude mcp add guidgraph -- dotnet run --project <このリポジトリ>/src/Ana
 | [docs/manual/reference/memory-jsonl.md](docs/manual/reference/memory-jsonl.md) | `export` が書き出す memory.jsonl のフォーマット仕様 |
 | [docs/manual/limitations.md](docs/manual/limitations.md) | 既知の制約と近似 — 「グラフに出ないもの」の一覧 |
 
-開発者向け: 実装の詳細は [docs/development/internals.md](docs/development/internals.md)、テストフィクスチャの扱いは [docs/development/fixtures.md](docs/development/fixtures.md) をご覧ください。
+開発者向け: 開発環境の用意は [docs/development/setup.md](docs/development/setup.md)、実装の詳細は [docs/development/internals.md](docs/development/internals.md)、テストフィクスチャの扱いは [docs/development/fixtures.md](docs/development/fixtures.md) をご覧ください。
 
 ## リポジトリ構成
 
