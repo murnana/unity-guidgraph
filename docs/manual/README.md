@@ -25,7 +25,7 @@ Intel の Mac 向けのインストーラーはありません。**Linux には�
 | Windows で入れて、質問できるようにする | [getting-started-windows.md](getting-started-windows.md) |
 | Mac で入れて、質問できるようにする | [getting-started-macos.md](getting-started-macos.md) |
 | うまくいかないときの対処を調べる | [Windows 版](faq-windows.md) / [macOS 版](faq-macos.md) |
-| プラグインを消す | [uninstall.md](uninstall.md) |
+| プラグインと GuidGraph 本体を消す | [uninstall.md](uninstall.md) |
 | 結果に出てこない参照を知る(**ファイルを削除する前に読んでください**) | [limitations.md](limitations.md) |
 
 ## 開発の知識がある人向けの文書

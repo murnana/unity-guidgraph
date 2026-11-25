@@ -210,4 +210,4 @@ Player.prefab はどこで使われていますか
 ## 関連する文書
 
 - うまくいかないとき:[よくある質問](faq-windows.md)
-- プラグインを消すとき:[アンインストール](uninstall.md)
+- GuidGraph を消すとき:[アンインストール](uninstall.md)

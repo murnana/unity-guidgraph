@@ -1,6 +1,6 @@
 # よくある質問(macOS)
 
-[入門マニュアル](getting-started-macos.md)の手順で、うまくいかないときの対処です。プラグインを消す方法は、[アンインストール](uninstall.md)にあります。
+[入門マニュアル](getting-started-macos.md)の手順で、うまくいかないときの対処です。GuidGraph を消す方法は、[アンインストール](uninstall.md)にあります。
 
 ## Q. 「claude」「node」「guidgraph」が見つからないと表示されます。
 
