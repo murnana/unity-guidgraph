@@ -6,6 +6,8 @@
 
 **質問すると、調べた結果(ファイル名、コード内の説明文など)が AI サービスへ送られます。仕事のプロジェクトでは、先に責任者の許可を得てください。**
 
+この文書の言葉:「GUID」は Unity がファイルごとに付ける番号です。「stdio」「stderr」は標準の入出力とエラー出力です。「エッジ」は参照のつながり、「ホップ」はつながりを1回たどることです。「オントロジー」は種類と関係の定義です。
+
 ## セットアップ
 
 先に `analyze` でグラフ DB を作ります([cli.md](cli.md))。
@@ -44,7 +46,8 @@
 ```
 
 - `analyzed_at`: DB ファイルの最終更新時刻(UTC)。`analyze` が書き終えた時刻にあたります。
-- `stale`: `Assets/` 内の `.meta` / `.unity` / `.prefab` のうち、`analyzed_at` より後に更新されたものがあるか。`stale_count` はその数です(上限 1000)。`stale` は、サーバーを `--project <パス>` つきで起動したときだけ付きます(プラグイン経由なら自動で付きます)。
+- `stale`: `Assets/` 内の `.meta` / `.unity` / `.prefab` のうち、`analyzed_at` より後に更新されたものがあるか。`stale_count` はその数です(上限 1000)。
+  `stale` は、サーバーを `--project <パス>` つきで起動したときだけ付きます(プラグイン経由なら自動で付きます)。
 - ファイルの更新時刻だけで判定します(Git などは見ません)。DB ファイルをコピーや共有すると、更新時刻が変わって正しく判定できません。
 - **`stale` が false でも、最新とは限りません。** `.cs` や `.mat` などの変更と、ファイルの削除は検出しません。ファイルを変更や削除したあとは、`analyze` を再実行してください。
 - `stale` が true のときも、`analyze` を再実行すると最新になります。
@@ -106,7 +109,7 @@ search_nodes(query = "", type = null, source = null, unreferenced = false, limit
 search(from, steps = null, unreferenced = false, limit = 20, relax = true)
 ```
 
-グラフを、ノードの型(アセットの種類)とエッジの型(参照の種類)を持つオントロジーとして検索します。**種類・関係の連鎖・場所・概念を組み合わせた質問は、このツール 1 回で答えられるように作ってあります。** 同じ機能を CLI の `guidgraph search` でも使えます([cli.md](cli.md))。
+グラフを、ノードの型(アセットの種類)とエッジの型(参照の種類)を持つオントロジーとして検索します。種類、関係の連なり、場所、概念を組み合わせて、このツールで検索できます。 同じ機能を CLI の `guidgraph search` でも使えます([cli.md](cli.md))。
 
 処理の流れ:
 
@@ -125,7 +128,7 @@ search(from, steps = null, unreferenced = false, limit = 20, relax = true)
 | `match_all` | 全キーワードに当たったものだけ(既定は 1 つでも当たれば可。当たった数の多い順) |
 | `types` | アセットの種類の配列(例: `["Script"]`) |
 | `source` | 出どころ(`Assets` / `Packages` / `PackageCache` / `ProjectSettings` / `BuiltIn` / `Unresolved`) |
-| `path_contains` | パスにいずれかを含むものだけ(フォルダー名・ファイル名の手がかり。例: `["/UI/"]`) |
+| `path_contains` | パスにいずれかを含むものだけ(フォルダ名・ファイル名の手がかり。例: `["/UI/"]`) |
 
 キーワードの手がかりと重み(キーワードごとに最も強い 1 つを数えます):
 
@@ -133,7 +136,7 @@ search(from, steps = null, unreferenced = false, limit = 20, relax = true)
 |---|---|---|
 | ファイル名 | 4 | `enemy → file name: Enemy.cs` |
 | C# で宣言された型の名前 | 3 | `boss → class: Game.Boss` |
-| パス上のフォルダー名 | 2 | `enemies → folder: Enemies` |
+| パス上のフォルダ名 | 2 | `enemies → folder: Enemies` |
 | XML ドキュメントコメント付きメンバーの名前 | 2 | `damage → method: Game.Enemy.TakeDamage` |
 | XML ドキュメントコメントの本文(`<summary>` / `<remarks>`) | 1 | `怒り → doc of Game.Boss.Enrage` |
 
@@ -144,7 +147,7 @@ search(from, steps = null, unreferenced = false, limit = 20, relax = true)
 - **ひらがな・カタカナ**: `ぼす` = `ボス`、`きゃらくたー` = `キャラクター`
 - **英語の複数形 `-ies`**: 単数形の `-y` でも当たります(`enemy` → `Enemies`)
 
-日本語のファイル名・フォルダー名・コメントもそのまま検索できます。ただし文を単語に分ける処理はしないため、活用の違い(`攻撃した` と `攻撃する`)や同義語(`敵` と `エネミー`)は吸収しません。語幹(`攻撃`)を使うか、複数のキーワードを渡してください。`path_contains` も同じ規則で照合します。型名とドキュメントコメントは `analyze` が `code_symbols` テーブルに記録したものです([schema.md](schema.md))。
+日本語のファイル名・フォルダ名・コメントもそのまま検索できます。ただし文を単語に分ける処理はしないため、活用の違い(`攻撃した` と `攻撃する`)や同義語(`敵` と `エネミー`)は吸収しません。語幹(`攻撃`)を使うか、複数のキーワードを渡してください。`path_contains` も同じ規則で照合します。型名とドキュメントコメントは `analyze` が `code_symbols` テーブルに記録したものです([schema.md](schema.md))。
 
 `steps` の各要素:
 
@@ -166,10 +169,10 @@ search(from, steps = null, unreferenced = false, limit = 20, relax = true)
 | `matches[].path` | 根拠の参照経路(1 本、各ステップで最短)。`A -[kind]-> B` は A が B を参照、`A <-[kind]- B` は B が A を参照 |
 | `matches[].from` / `from_clues` / `from_doc` | 経路の出発点と、その出発点がキーワードに当たった手がかり・ドキュメントコメントの抜粋 |
 | `matches[].clues` / `doc` | `steps` が無いとき、結果そのものがキーワードに当たった手がかりと抜粋 |
-| `matches[].role` | `wrapper` だけが付く。他の prefab を入れ子に置くだけで、自身のコンポーネントを持たない prefab(「木」のような概念検索で、置き場のプレハブと中身を数え分けるために使います)。付いていない Prefab はそれ以外です |
-| `unsupported` | 開始点か結果に、本体を読んでいない種類(後の `describe_ontology` で `parsed: false` となる種類)が含まれるときだけ付く、その種類の一覧。「グラフに出ない」ことを示す(例: TerrainData の木は出ません) |
+| `matches[].role` | `wrapper` だけが付きます。他の prefab を入れ子に置くだけで、自身のコンポーネントを持たない prefab(「木」のような概念検索で、置き場のプレハブと中身を数え分けるために使います)。付いていない Prefab はそれ以外です |
+| `unsupported` | 開始点か結果に、本体を読んでいない種類(後の `describe_ontology` で `parsed: false` となる種類)が含まれるときだけ付きます。値は、その種類の一覧です。「グラフに出ない」ことを示します(例: TerrainData の木は出ません) |
 | `matches[].declares` | スクリプトが宣言している型(最大 3 件) |
-| `matches[].notes` | パスから分かる注記: `Editor` フォルダー(ビルドに入らない)、`Resources` フォルダー(参照が無くても名前で読み込まれる場合がある)、`StreamingAssets`、`Plugins`、サンプル、テスト、PackageCache、ビルトイン、未解決 GUID |
+| `matches[].notes` | パスから分かる注記: `Editor` フォルダ(ビルドに入らない)、`Resources` フォルダ(参照が無くても名前で読み込まれる場合がある)、`StreamingAssets`、`Plugins`、サンプル、テスト、PackageCache、ビルトイン、未解決 GUID |
 | `relations` | 経路に出てきた関係それぞれの意味(`A -[uses_script]-> B: A has a component ... whose script is B` など) |
 | `relaxed` | 0 件だったために緩めた条件(順番どおり) |
 | `warnings` | グラフに存在しない種類名・関係名(つづりの誤りなど)、古い DB で型名・コメントが検索できなかったこと、出力の上限で件数を減らしたこと |
@@ -193,13 +196,13 @@ search(from: {keywords: ["ボス", "boss"], types: ["Script"]},
 
 否定(「A だが B ではないもの」)は、A と B をそれぞれ検索して差を取ってください。Unity 組み込みコンポーネント単位の条件(「Light を持つプレハブ」)は扱えません([schema.md](schema.md) の `objects.class_id` を直接調べてください)。
 
-### list_folders — フォルダー構成の一覧
+### list_folders — フォルダ構成の一覧
 
 ```
 list_folders(path = "Assets", depth = 1)
 ```
 
-`path` の下のフォルダーを `depth` 階層(1–4)まで列挙し、それぞれに含まれる(サブフォルダーを含む)アセット数と、多い種類の上位 6 件を返します。`path` を空にすると最上位(`Assets` / `Packages` / `ProjectSettings` …)です。フォルダー名からプロジェクトの整理の仕方(`Characters/Enemies`、`UI`、`Levels` …)を読み取り、`search` の `path_contains` に使うための道具です。
+`path` の下のフォルダを `depth` 階層(1–4)まで列挙し、それぞれに含まれる(サブフォルダを含む)アセット数と、多い種類の上位 6 件を返します。`path` を空にすると最上位(`Assets` / `Packages` / `ProjectSettings` …)です。フォルダ名からプロジェクトの整理の仕方(`Characters/Enemies`、`UI`、`Levels` …)を読み取り、`search` の `path_contains` に使うための道具です。
 
 ### summarize_project — プロジェクトの概要
 
@@ -211,11 +214,11 @@ summarize_project(max_chars = 1500, scene_limit = 20, folder_depth = 1, readme_c
 
 - `scenes`: `Assets/` 内のシーン。`scene_limit` 件まで(超えると `scenes_truncated`)。
 - `build_order`: ビルド設定(EditorBuildSettings)のシーンの順序。有効・無効の区別は保存していないため、無効なシーンも含みます。
-- `folders`: `Assets/` の `folder_depth` 階層(1–3)までのフォルダーごとのアセット数と、多い種類の上位 4 件。
+- `folders`: `Assets/` の `folder_depth` 階層(1–3)までのフォルダごとのアセット数と、多い種類の上位 4 件。
 - `scripts`: `assets`(`Assets/` 内のスクリプト数)と `packages`(パッケージ内の数)。
 - `readme`: プロジェクト直下の README の先頭 `readme_chars` 文字(0 で省略)。**`serve --project` を指定したときだけ**付きます(プラグイン経由なら自動です)。
 
-出力が `max_chars` を超えるときは、シーン、フォルダー、README の順に切り詰め、切り詰めた項目に `*_truncated: true` を付けます。
+出力が `max_chars` を超えるときは、シーン、フォルダ、README の順に切り詰め、切り詰めた項目に `*_truncated: true` を付けます。
 
 ### expanded_count — 展開後の数
 
@@ -244,7 +247,7 @@ unreachable(types = ["Prefab"], roots = ["Scene"], source = "Assets", build_only
 
 - `candidates`(調べた数) = `reachable`(届いた数) + `unreachable`(届かなかった数)。`matches` はパス順で、`limit`(1〜200)を超えると `truncated: true` です。
 - 各件の `referrers` は直接参照しているアセットの数です。**0 なら参照元がありません。1 以上でも、その参照元はどれもルートから届きません**。例は `referrer_samples`(最大 3 件)。
-- 各件の `notes` は `search` と同じフォルダー由来の注記です。`Resources` 配下のものは、参照がなくても、名前で読み込まれる場合があります。
+- 各件の `notes` は `search` と同じフォルダ由来の注記です。`Resources` 配下のものは、参照がなくても、名前で読み込まれる場合があります。
 - `source` は調べるアセットとルートの置き場です。ルートから先は、どの置き場のアセットもたどります。
 - `build_only: true` は、シーンのルートをビルド設定(EditorBuildSettings)に載っているものに絞ります。有効・無効の区別は保存していないため、無効なシーンも含みます。
 - `kinds` を指定すると、その種類の参照だけをたどります(`referrers` も同じ範囲で数えます)。
@@ -277,13 +280,13 @@ list_unresolved(limit = 20)
 ## 共通の出力仕様
 
 - 返り値はコンパクトな snake_case JSON 文字列です。非 ASCII のアセットパスもエスケープせずそのまま入ります。
-- **リストは件数の上限で打ち切られ**、打ち切り時は `truncated: true`(`summarize_project` は `*_truncated`)が付きます。上限は多くのリストで 200 件、`search_nodes` は 100 件です。`limit` を持つツールの既定は、`search` / `search_nodes` / `list_unresolved` が 20 件、`unreachable` が 50 件です(ハブアセットで呼び出し側の読み込める量を超えないための上限です)。
+- **リストは件数の上限で打ち切られ**、打ち切り時は `truncated: true`(`summarize_project` は `*_truncated`)が付きます。上限は多くのリストで 200 件、`search_nodes` は 100 件です。`limit` を持つツールの既定は、`search` / `search_nodes` / `list_unresolved` が 20 件、`unreachable` が 50 件です(参照が特に多いアセットで呼び出し側の読み込める量を超えないための上限です)。
 - `corresponding_source` エッジ(prefab 内部の対応元オブジェクト参照)は、jsonl エクスポートと同じくクエリ結果から除外されています。生データが必要な場合は SQLite を直接調べてください([schema.md](schema.md))。
 - 未解決 GUID がアセットとして返るときは `dangling: true` が付きます。
 
 ## 活用パターン
 
-**ファイルを削除する前に**:結果が 0 件でも、使われていないとは限りません([limitations.md](limitations.md))。プロジェクトの控えを取り、削除後に Unity で動作を確認してください。
+**ファイルを削除する前に**:結果が 0 件でも、使われていないとは限りません([limitations.md](limitations.md))。プロジェクトのフォルダ全体をコピーし、削除後に Unity で動作を確認してください。
 
 | 知りたいこと | ツール |
 |---|---|
@@ -299,8 +302,8 @@ list_unresolved(limit = 20)
 | このプロジェクトは何でできている?(最初の 1 回) | `summarize_project` |
 | このアセットはシーンにいくつ展開される? | `expanded_count` |
 | どのシーンからも(間接的にも)使われていない prefab は? | `unreachable` |
-| このプロジェクトのフォルダー構成は? | `list_folders` |
-| UI フォルダーのプレハブが使っているスクリプトは? | `search`(`from: {types: ["Prefab"], path_contains: ["/UI/"]}` → `uses_script` を `out`) |
+| このプロジェクトのフォルダ構成は? | `list_folders` |
+| UI フォルダのプレハブが使っているスクリプトは? | `search`(`from: {types: ["Prefab"], path_contains: ["/UI/"]}` → `uses_script` を `out`) |
 | プロジェクトの参照切れを棚卸ししたい | `list_unresolved` |
 
 グラフが特に役立つのは、逆依存を問うタスク(影響範囲調査・未使用アセット探し)です。コードシンボルの検索は grep のほうが速く、グラフの価値は grep の効かない GUID 参照層にあります。

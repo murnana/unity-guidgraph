@@ -12,13 +12,13 @@
 - Git(ソースを取得するソフト)を入れておきます。
 - 対応する環境は Windows と macOS です。Linux には対応していません。
 
-この説明では、次の3つの場所を使います。`<` と `>` で囲んだ部分は、記号ごと自分の場所に置き換えます。空白を含む場所は `"` で囲みます。
+この説明では、次の3つの場所を使います。`<` と `>` で囲んだ部分は、記号ごと自分の場所に置き換えます。空白を含む場所は `"` で囲みます。場所は `~` を使わずに書きます。`"` の中の `~` は置き換わらないためです。
 
 | 記号 | 意味 | 例(macOS) |
 |---|---|---|
-| `<guidgraph>` | 取得したソースのフォルダ | `~/Projects/unity-guidgraph` |
-| `<unity-project>` | 調べる Unity プロジェクト(`Assets` があるフォルダ) | `~/Projects/MyGame` |
-| `<graph.db>` | 結果を保存する専用のファイル | `~/Projects/MyGame/graph.db` |
+| `<guidgraph>` | 取得したソースのフォルダ | `/Users/you/Projects/unity-guidgraph` |
+| `<unity-project>` | 調べる Unity プロジェクト(`Assets` があるフォルダ) | `/Users/you/Projects/MyGame` |
+| `<graph.db>` | 結果を保存する専用のファイル | `/Users/you/Projects/MyGame/graph.db` |
 
 ## 1. ソースを取得する
 
@@ -148,7 +148,7 @@ claude mcp remove guidgraph
 ## 6. 動きを確認する
 
 1. Unity プロジェクトのフォルダで `claude` を起動します。
-2. `/mcp` と入力し、`guidgraph` がつながっていることを確認します。初回は組み立てが走るため、時間がかかります。時間切れになる場合は、下の「起動を速くする」を使います。
+2. `/mcp` と入力し、`guidgraph` がつながっていることを確認します。初回は組み立てが行われるため、時間がかかります。時間切れになる場合は、下の「起動を速くする」を使います。
 3. 次のように質問します。`Player` と `Fog.mat` は、自分のプロジェクトにある名前に置き換えます。
 
    ```text

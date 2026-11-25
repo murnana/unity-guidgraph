@@ -1,6 +1,6 @@
 # Claude Code プラグイン
 
-`unity-guidgraph` プラグイン(Claude Code に追加する機能)の動きと設定を説明します。このプラグインを入れると、Claude Code から GuidGraph を使えます。調べた結果のファイル(グラフ、`graph.db`)は、初回の起動時に自動で作られます。使える機能は [mcp-server.md](mcp-server.md) のとおりです。
+`unity-guidgraph` プラグイン(Claude Code に追加する機能)の動きと設定を説明します。命令の入力に慣れた人向けです。このプラグインを入れると、Claude Code から GuidGraph を使えます。調べた結果のファイル(グラフ、`graph.db`)は、初回の起動時に自動で作られます。使える機能は [mcp-server.md](mcp-server.md) のとおりです。
 
 初めて入れる場合は、入門マニュアル([Windows 版](getting-started-windows.md) / [macOS 版](getting-started-macos.md))の手順で入れてください。
 
@@ -44,14 +44,30 @@
    claude plugin install unity-guidgraph@murnana-claude-code-plugin
    ```
 
-6. `Assets` フォルダがある場所で Claude Code を起動します。大きなプロジェクトは、先に[グラフを自分で作成](#グラフを自分で作成更新する)してください。
+6. `Assets` フォルダがある場所で Claude Code を起動します。時間切れになる場合は、先に[グラフを自分で作成](#グラフを自分で作成更新する)してください。
 7. `/mcp` と入力し、「plugin:unity-guidgraph:guidgraph」がつながっていることを確認します。
 
 ## グラフの作成と更新
 
 自動で作られるのは初回だけです。ファイルを変更したら、次のどちらかで更新します。
 
-最初の作成には時間がかかります。時間切れになると作成は中止され、結果は残りません。待ち時間は、環境変数(パソコンに登録しておく設定値)の `MCP_TIMEOUT` で延ばせます。単位はミリ秒です。
+最初の作成には時間がかかります。時間切れになると作成は中止され、結果は残りません。待ち時間は、環境変数(パソコンに登録しておく設定値)の `MCP_TIMEOUT` で延ばせます。単位はミリ秒です。次は10分に延ばして起動する例です。
+
+Windows(PowerShell):
+
+```powershell
+$env:MCP_TIMEOUT = "600000"
+```
+
+```powershell
+claude
+```
+
+macOS:
+
+```sh
+MCP_TIMEOUT=600000 claude
+```
 
 ### Claude Code に頼む
 
@@ -106,7 +122,7 @@ node "$script" --update --data-dir ~/.claude/plugins/data/unity-guidgraph-murnan
 | `GUIDGRAPH_RETENTION_DAYS` | 使わないグラフを削除するまでの日数(1以上の整数)。指定しない場合は30 |
 | `GUIDGRAPH_BIN` | 使う `guidgraph` の場所。入れたもの以外を使う場合だけ指定します |
 
-日数を変える場合は、`~/.claude/settings.json` の `env` に追加します。`~` は自分のユーザーフォルダです。ファイルにほかの内容がある場合は消さず、`env` の部分だけを足します。
+**日数を短くすると、その日数より長く使っていないグラフが削除されます。** 日数を変える場合は、先に `~/.claude/settings.json` をコピーしておき、`env` に追加します。`~` は自分のユーザーフォルダです。ファイルにほかの内容がある場合は消さず、`env` の部分だけを足します。`env` がすでにある場合は、その中に項目だけを足します。次は、ファイルにほかの内容がない場合の例です。
 
 ```json
 { "env": { "GUIDGRAPH_RETENTION_DAYS": "60" } }
@@ -129,6 +145,14 @@ claude plugin uninstall unity-guidgraph@murnana-claude-code-plugin --keep-data
 ## グラフの場所を自分で決める
 
 プラグインでは、グラフの場所は変えられません。別の場所に置く場合は、プラグインを消してから、次の命令で登録します。`<` と `>` で囲んだ部分は、記号ごと自分の場所に置き換えます。この方法では、自動の作成と削除は働きません。
+
+先にグラフを作ります。
+
+```sh
+guidgraph analyze "<Unity プロジェクトの絶対パス>" --db "<graph.db の絶対パス>"
+```
+
+次に登録します。
 
 ```sh
 claude mcp add guidgraph -- guidgraph serve --db "<graph.db の絶対パス>" --project "<Unity プロジェクトの絶対パス>"
@@ -170,7 +194,8 @@ node "$script" --data-dir ~/.claude/plugins/data/unity-guidgraph-murnana-claude-
 ### グラフを削除して容量を空けたい
 
 1. Claude Code をすべて終了します。
-2. 次の「保存先」のフォルダにある `index.json` を開き、`name` と `path` で対象のフォルダ名を確認します。
+2. 保存先のフォルダにある `index.json` を開きます。保存先は、macOS が `~/.claude/plugins/data/unity-guidgraph-murnana-claude-code-plugin/`、Windows が `%USERPROFILE%\.claude\plugins\data\unity-guidgraph-murnana-claude-code-plugin\` です。
+   `path` が自分のプロジェクトの場所と同じ項目を探します。その項目の名前(英数字)が、フォルダ名です。
 3. そのフォルダだけを削除します。Unity のプロジェクトは削除しないでください。
 
 次に開くと、グラフは作り直されます。

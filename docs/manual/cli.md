@@ -2,12 +2,14 @@
 
 命令を入力して GuidGraph を使う方法です。開発の知識がある人向けです。初めて使う場合は入門マニュアル([Windows 版](getting-started-windows.md) / [macOS 版](getting-started-macos.md))を読んでください。
 
+この文書の言葉:「GUID」は Unity がファイルごとに付ける番号です。「stdio」は標準の入出力を使うつなぎ方です。「JSONL」は1行に1つの JSON を書く形式です。
+
 ## セットアップ
 
 ### 必要なもの
 
 - インストーラーで入れた `guidgraph`、またはソースと **.NET 10 SDK** が必要です。ソースの取得と SDK の準備は [claude-code-setup.md](claude-code-setup.md) の手順1と2を見てください。
-- 解析対象は **Assets/ ディレクトリを持つ Unity プロジェクト**である必要があります(なければ `analyze` はエラーで終了します)。
+- 解析対象は **Assets/ フォルダを持つ Unity プロジェクト**である必要があります(なければ `analyze` はエラーで終了します)。
 - Unity 側の Asset Serialization は **Force Text** を推奨します。Force Text でないアセットの中身は調べられません([limitations.md](limitations.md) 参照)。
 - パッケージ由来の GUID(URP、TextMesh Pro など)まで解決したい場合は、対象プロジェクトを一度 Unity で開いて `Library/PackageCache` を生成しておいてください。なくても動作しますが、パッケージ GUID が Unresolved 扱いになります。
 
@@ -137,7 +139,7 @@ guidgraph serve --db graph.db --project "<Unity プロジェクト>"
 
 `serve` は接続を待ち続ける命令です。画面が止まって見えても正常です。Ctrl キーを押しながら C キーを押すと止まります。Claude Code に登録した場合は、Claude Code が自動で実行します。
 
-グラフ DB を MCP(stdio)で公開します。`--project` は省略できます。指定すると、各応答の `meta` に、グラフが古いかどうか(`stale`)が載ります([mcp-server.md](mcp-server.md) の「グラフの鮮度」を参照)。起動時に DB を 1 回開いてパスを検証し、以降は**ツール呼び出しごとに読み取り専用で開き直す**ため、サーバーを起動したまま別ターミナルで `analyze` を実行すればグラフの更新が即座に反映されます。再起動は不要です。
+グラフ DB を MCP(stdio)で公開します。`--project` は省略できます。指定すると、各応答の `meta` に、グラフが古いかどうか(`stale`)が載ります([mcp-server.md](mcp-server.md) の「グラフの鮮度」を参照)。起動時に DB を一度開き、場所を確かめます。以降は、**ツールの呼び出しごとに読み取り専用で開き直します**。別のターミナルで `analyze` を実行すると、再起動せずに反映されます。
 
 セットアップとツールの詳細は [mcp-server.md](mcp-server.md) をご覧ください。
 
@@ -165,7 +167,7 @@ guidgraph search --db graph.db --query '{"from": {"keywords": ["ボス", "boss"]
 
 MCP の `search` ツールと**同じ機能**を CLI から使います。クエリは MCP ツールの引数と同じ形の JSON(`from` / `steps` / `unreferenced` / `limit` / `relax`)で、出力も同じ JSON(人が読みやすいよう字下げ付き、UTF-8)です。クエリと結果の詳細は [mcp-server.md の search](mcp-server.md#search--オントロジー検索種類関係名前意味) をご覧ください。
 
-- Windows の PowerShell などで引数の引用符が扱いにくい場合は、クエリを UTF-8 のファイルに書いて `--query-file` で渡してください(`-` で標準入力)
+- Windows の PowerShell などで引数の引用符が扱いにくい場合は、クエリを UTF-8 のファイルに書き、`--query-file` で渡します。`-` を指定すると標準入力から読みます
 - 説明文は英語です。アセット名やドキュメントコメントは、日本語・韓国語・中国語などの文字のまま出力します
 - キーワードは全角・半角、ひらがな・カタカナ、大文字・小文字の違いを無視して照合します
 - クエリが不正なとき(`error` を含む JSON が出たとき)は終了コード 1 になります

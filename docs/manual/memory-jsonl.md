@@ -1,6 +1,6 @@
 # memory.jsonl フォーマット
 
-この文書は、開発の知識がある人向けです。
+この文書は、開発の知識がある人向けです。「GUID」は Unity がファイルごとに付ける番号です。「JSONL」は1行に1つの JSON を書く形式です。「エッジ」は参照のつながりです。
 
 `export --db graph.db --jsonl out.jsonl` は、グラフをアセット単位に集約して JSONL に書き出します。フォーマットは MCP memory サーバー([`@modelcontextprotocol/server-memory`](https://github.com/modelcontextprotocol/servers/tree/main/src/memory))互換で、実際に読み込ませて動作確認済みです。
 
@@ -40,7 +40,7 @@
 | `corresponding_source` エッジ | 出力しません(SQLite にのみ残ります) | 出力しません |
 | エクスポート対象エッジを 1 本も持たないフォルダアセット | 出力しません | 出力しません |
 
-参考値(Assets/ 以下 約 1,000 アセットの URP プロジェクトを PackageCache 込みで analyze した場合): デフォルト 1,280 entities / 3,514 relations、`--include-packages` で 12,811 / 16,606 になります。
+参考値(Assets/ 以下 約 1,000 アセットの URP プロジェクトを PackageCache 込みで analyze した場合): 指定しない場合は 1,280 entities / 3,514 relations、`--include-packages` で 12,811 / 16,606 になります。
 
 ## memory サーバーへの読み込み
 
@@ -71,7 +71,7 @@ npx -y @modelcontextprotocol/server-memory
 
 この命令は接続を待ち続けます。Ctrl キーを押しながら C キーを押すと止まります。AI のツールから使うには、そのツールの方法で、この命令を MCP サーバーとして登録します。ここでの `search_nodes` は memory サーバーのもので、GuidGraph の同じ名前のツールとは別です。
 
-読み込み後は `search_nodes` / `open_nodes` などの memory サーバー標準ツールで参照関係を照会できます。ライブで最新のグラフを引きたい場合は、jsonl 経由ではなく本ツール自身の MCP サーバー([mcp-server.md](mcp-server.md))をお使いいただくほうがよいでしょう(`analyze` の再実行が即反映されます)。
+読み込み後は `search_nodes` / `open_nodes` などの memory サーバー標準ツールで参照関係を照会できます。最新のグラフを調べたい場合は、本ツールの MCP サーバー([mcp-server.md](mcp-server.md))を使ってください。`analyze` を実行し直すと、すぐに反映されます。
 
 ---
 

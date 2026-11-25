@@ -10,10 +10,12 @@ sqlite3 -readonly graph.db
 
 AI のツールに読ませることもできます。その場合も読み取り専用にします。結果は AI サービスへ送られるため、仕事のプロジェクトでは先に責任者の許可を得てください。
 
+この文書の言葉:「GUID」は Unity がファイルごとに付ける番号です。
+
 ## スキーマ
 
 ```sql
--- PRAGMA user_version = 4 (スキーマ変更時にバンプ。バージョン不一致の DB はフル再構築されます)
+-- PRAGMA user_version = 4 (スキーマ変更時に番号を上げます。バージョン不一致の DB はフル再構築されます)
 
 CREATE TABLE assets (
   id INTEGER PRIMARY KEY,
@@ -92,7 +94,8 @@ CREATE TABLE settings_files (  -- 差分更新用: スキャンした ProjectSet
 - **ビルトインアセットは解決済みです**: `...d000...` → `Library/unity default resources`、`...e000...` → `Library/unity editor resources`、`...f000...` → `Resources/unity_builtin_extra`(`source = 'BuiltIn'`)。
 - **.meta 由来・JSON ファイル由来の参照は擬似オブジェクト**(`file_id = 0, class_id = 0`)にひも付けます。実アンカーが 0 になることはないため衝突しません。
 - **コード層の参照は MonoScript 擬似オブジェクト**(`file_id = 11500000, class_id = 115`、name = 最初の非ネスト宣言型)にひも付けます。解決済み参照が 1 つ以上あるスクリプトにだけ作られます。
-- **`code_symbols` には、すべての .cs で宣言された型**(ドキュメントコメントが無くても)と、**XML ドキュメントコメント付きのメンバー**(メソッド・コンストラクター・プロパティ・インデクサー・フィールド・イベント・列挙値・演算子)が入ります。`doc` は `<summary>` と `<remarks>` の本文(どちらも無ければコメント全体)をプレーンテキストにしたもので、`<see cref="X"/>` などは名前に置き換え、1000 文字で打ち切ります。`#if !UNITY_EDITOR` の中の宣言は入りません。コード層の一部として、.cs が 1 つでも変わると全体が作り直されます。
+- **`code_symbols` には、すべての .cs で宣言された型**(ドキュメントコメントが無くても)と、**XML ドキュメントコメント付きのメンバー**(メソッド・コンストラクター・プロパティ・インデクサー・フィールド・イベント・列挙値・演算子)が入ります。`doc` は `<summary>` と `<remarks>` の本文(どちらも無ければコメント全体)をプレーンテキストにしたもので、`<see cref="X"/>` などは名前に置き換え、1000 文字で打ち切ります。
+  - `#if !UNITY_EDITOR` の中の宣言は入りません。コード層の一部として、.cs が 1 つでも変わると全体が作り直されます。
 - MCP サーバーと jsonl エクスポートは `corresponding_source` を除外しますが、**refs テーブルには入っています**。生 SQL で数えると多めに出るのはそのためです。
 
 ## ref_kind 一覧
@@ -157,7 +160,7 @@ WHERE e.from_guid = (SELECT guid FROM assets WHERE path = 'Assets/Prefabs/House.
 
 **未参照プレハブ(Assets 配下、どこからも参照されていない .prefab):**
 
-結果に出ても、削除してよいとは限りません([limitations.md](limitations.md))。控えを取り、削除後に Unity で動作を確認してください。
+結果に出ても、削除してよいとは限りません([limitations.md](limitations.md))。プロジェクトのフォルダ全体をコピーし、削除後に Unity で動作を確認してください。
 
 ```sql
 SELECT p.path
@@ -200,7 +203,7 @@ WHERE r.to_guid = (SELECT guid FROM assets WHERE path = 'Assets/Materials/Fog.ma
 ## 注意
 
 - DB ファイルは `analyze` が更新中にトランザクションで書き換えます。差分更新中に読み取り専用で開いても、途中の状態は見えません(1つのトランザクションで確定します)。`--full` の実行中はファイルを作り直すため、読み取らないでください。
-- スキーマ変更時は `PRAGMA user_version` がバンプされます。自作スクリプトでバージョンを確認する場合は `PRAGMA user_version;` で `4` を期待してください。
+- スキーマ変更時は `PRAGMA user_version` の番号が上がります。自作スクリプトでバージョンを確認する場合は `PRAGMA user_version;` で `4` を期待してください。
 - `placements` と `placement_removals` は `refs` / `objects` から導いた集計で、`analyze`(全再構築・増分更新とも)の最後に作り直します。そのため増分更新と全再構築は行単位で一致します。
 
 ---

@@ -13,17 +13,21 @@ GuidGraph を消す方法です。次の順に進めます。
 
 命令は、Windows では「PowerShell」、Mac では「ターミナル」に入力します。
 
-**次の命令は、グラフ(調べた結果のファイル)も削除します。**
+先に、グラフ(調べた結果のファイル)を消すか残すかを決めます。次の2つの命令は、**どちらか一方だけ**を実行します。
+
+グラフも消す場合:
 
 ```sh
 claude plugin uninstall unity-guidgraph@murnana-claude-code-plugin
 ```
 
-グラフを残す場合は、代わりに次の命令を入力します。
+グラフを残す場合:
 
 ```sh
 claude plugin uninstall unity-guidgraph@murnana-claude-code-plugin --keep-data
 ```
+
+完了の表示を確認します。【要確認:表示される文】
 
 ## 2. GuidGraph 本体を消す(Windows)
 
@@ -37,11 +41,15 @@ claude plugin uninstall unity-guidgraph@murnana-claude-code-plugin --keep-data
    guidgraph --help
    ```
 
+Windows の場合は、これで終わりです。最後の「残るファイル」を確認してください。
+
 ## 2. GuidGraph 本体を消す(macOS)
 
 **次の命令は、ファイルをすぐに削除します。ごみ箱には入らず、元に戻せません。** コピーして貼り付け、書き換えずに実行します。
 
 パスワードを聞かれた場合は、Mac の管理者のパスワードを入力します。入力した文字は画面に表示されません。【要確認:操作】
+
+手順2と3は、何も表示されなければ削除できています。
 
 1. Claude Code をすべて終了します。
 2. GuidGraph のプログラムのフォルダを削除します。
@@ -70,6 +78,6 @@ claude plugin uninstall unity-guidgraph@murnana-claude-code-plugin --keep-data
 
 ## 残るファイル
 
-`--db` で自分で場所を指定して作ったグラフは、残ります。不要な場合は、自分で削除してください。
+自分で場所を指定して作ったグラフは、残ります。不要な場合は、自分で削除してください。
 
 Claude Code と Node.js は残ります。ほかで使わない場合は、それぞれの公式の説明に従って消してください。
