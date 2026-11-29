@@ -29,30 +29,35 @@ Unityプロジェクト
 
 | ドキュメント | 内容 |
 |---|---|
-| [manual/claude-code-setup.md](manual/claude-code-setup.md) | チェックアウトから Claude Code で使えるまでの通し手順(SDK 準備 → 解析 → MCP 登録 → 運用) |
-| [manual/cli.md](manual/cli.md) | セットアップと CLI コマンドリファレンス(`analyze` / `report` / `export` / `serve`)、差分更新の仕組み |
-| [manual/mcp-server.md](manual/mcp-server.md) | MCP サーバーのセットアップと 5 ツールのリファレンス、活用パターン |
-| [manual/claude-code-plugin.md](manual/claude-code-plugin.md) | Claude Code プラグインで MCP サーバーを自動登録する手順(環境変数の説明を含む) |
-| [manual/schema.md](manual/schema.md) | SQLite スキーマ、ref_kind 一覧、sqlite3 で直接引くクエリ例 |
-| [manual/memory-jsonl.md](manual/memory-jsonl.md) | `export` が書き出す memory.jsonl のフォーマット仕様 |
+| [manual/reference/cli.md](manual/reference/cli.md) | セットアップと CLI コマンドリファレンス(`analyze` / `report` / `export` / `serve`)、差分更新の仕組み |
+| [manual/reference/mcp-server.md](manual/reference/mcp-server.md) | MCP サーバーのセットアップと 11 ツールのリファレンス、活用パターン |
+| [manual/reference/claude-code-plugin.md](manual/reference/claude-code-plugin.md) | Claude Code プラグインで MCP サーバーを自動登録する手順(環境変数の説明を含む) |
+| [manual/reference/schema.md](manual/reference/schema.md) | SQLite スキーマ、ref_kind 一覧、sqlite3 で直接引くクエリ例 |
+| [manual/reference/memory-jsonl.md](manual/reference/memory-jsonl.md) | `export` が書き出す memory.jsonl のフォーマット仕様 |
 | [manual/limitations.md](manual/limitations.md) | 既知の制約と近似 — 「グラフに出ないもの」の一覧 |
 
-- **使いはじめる** → [manual/cli.md](manual/cli.md) のセットアップ節からどうぞ
-- **Claude Code で使えるようにしたい(チェックアウト直後から)** → [manual/claude-code-setup.md](manual/claude-code-setup.md)
-- **Claude Code などの AI エージェントから使う** → [manual/mcp-server.md](manual/mcp-server.md)
-- **SQL で自由に分析したい** → [manual/schema.md](manual/schema.md)
+- **使いはじめる** → [manual/reference/cli.md](manual/reference/cli.md) のセットアップ節からどうぞ
+- **Claude Code などの AI エージェントから使う** → [manual/reference/mcp-server.md](manual/reference/mcp-server.md)
+- **SQL で自由に分析したい** → [manual/reference/schema.md](manual/reference/schema.md)
 - **「この参照が出てこないのはなぜ?」** → [manual/limitations.md](manual/limitations.md)
 
 ## 開発記録([development/](development/))
 
-開発者向けの資料です。**残課題は [GitHub Issues](https://github.com/murnana/unity-ariadne/issues) で管理**しています。
+開発者向けの資料です。**残課題は [GitHub Issues](https://github.com/murnana/unity-guidgraph/issues) で管理**しています。
 
 | ドキュメント | 内容 |
 |---|---|
+| [development/setup.md](development/setup.md) | 開発環境のセットアップ — ソースの取得、ビルド、テスト、Claude Code への登録 |
 | [development/internals.md](development/internals.md) | 実装メモ — Unity のファイル形式の癖と、パーサー・差分更新の設計上の事実(英語) |
 | [development/fixtures.md](development/fixtures.md) | テストフィクスチャの用意の仕方(リポジトリには同梱していません) |
-| [development/benchmark.md](development/benchmark.md) | 効果測定 — グラフ有無でのトークン消費比較(84%削減)の方法と全数値 |
 | [development/release.md](development/release.md) | リリース手順 |
+
+## 仕様とテストケース
+
+| ドキュメント | 内容 |
+|---|---|
+| [spec/](spec/README.md) | MCP ツールと graph.db の仕様 |
+| [test-cases/](test-cases/README.md) | MCP ツールのテストケースと、エージェントに聞く比較用の質問 |
 
 ## 関連資料(リポジトリ直下)
 

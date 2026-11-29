@@ -26,7 +26,7 @@ If `dotnet` is not on PATH: `export PATH="$HOME/.dotnet:$PATH"` (.NET 10).
 - `claude-plugins/` — Claude Code plugin. `scripts/launch.mjs` (Node, no deps) picks the per-project db folder under `${CLAUDE_PLUGIN_DATA}`, builds it on first start, prunes old projects, then runs `guidgraph serve --db`. All of that lives here, not in `guidgraph`. `skills/update-graph` runs `launch.mjs --update`; `skills/search-graph` only turns a question into one call of the `search` MCP tool and reports its evidence — the search logic itself lives in `src/Graph/GraphSearch.cs` (shared by MCP `search` and `guidgraph search`)
 - `installer/` — MSI (WiX) / pkg builders used by `.github/workflows/release.yml` (tag push and manual run only)
 - `docs/manual/` — user manuals; keep in sync when CLI options, MCP tools, ref_kinds or the schema change
-- `docs/development/` — internals, fixtures, benchmark, release process
+- `docs/development/` — internals, setup, fixtures, release process
 
 ## Constraints
 
@@ -47,7 +47,7 @@ If `dotnet` is not on PATH: `export PATH="$HOME/.dotnet:$PATH"` (.NET 10).
 
 ## Schema and ref_kinds
 
-See `docs/manual/schema.md` (tables `assets` / `objects` / `refs` / `code_symbols` / `settings_files`, views `asset_edges` / `unresolved_guids`, and the full ref_kind table). The classifier lives in `src/Analyzer/Yaml/RefKindClassifier.cs`, constants in `RefKind.cs`.
+See `docs/manual/reference/schema.md` (tables `assets` / `objects` / `refs` / `code_symbols` / `settings_files`, views `asset_edges` / `unresolved_guids`, and the full ref_kind table). The classifier lives in `src/Analyzer/Yaml/RefKindClassifier.cs`, constants in `RefKind.cs`.
 
 ## Session workflow
 
