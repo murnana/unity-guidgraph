@@ -56,7 +56,7 @@ GuidGraph は、以下のサードパーティ製ソフトウェアを利用し�
 | System.IO.Pipelines | 11.0.1 | MIT | https://dot.net/ |
 | System.Text.Encodings.Web | 11.0.1 | MIT | https://dot.net/ |
 | System.Text.Json | 11.0.1 | MIT | https://dot.net/ |
-| YamlDotNet | 18.1.0 | MIT | https://github.com/aaubry/YamlDotNet/wiki |
+| YamlDotNet | 18.1.2 | MIT | https://github.com/aaubry/YamlDotNet/wiki |
 
 ## インストーラーに同梱されるもの
 

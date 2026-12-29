@@ -32,6 +32,10 @@
 - Claude Code プラグインの `plugin.json` から `version` を外した。アーリーアクセス版の marketplace が `develop` のコミットに追従できるようにするため。正式版の `version` は外部 marketplace のエントリにだけ書く。`release.yml` の `verify-plugin-version` ジョブは、タグとの一致ではなく `version` が無いことを検証する。 https://github.com/murnana/unity-guidgraph/pull/44
 - 依存ライブラリを更新した: Microsoft.Data.Sqlite 10.0.14 → 11.0.1、SQLitePCLRaw.bundle_e_sqlite3 3.0.3 → 3.0.5、Microsoft.Extensions.Hosting 10.0.14 → 11.0.1、ModelContextProtocol 2.3.0 → 2.4.0、Microsoft.CodeAnalysis.CSharp 5.9.0 → 5.12.0。
 
+### Security
+
+- YamlDotNet を 18.1.0 から 18.1.2 に更新した。深くネストしたノードでスタックを使い果たす脆弱性(深刻度 high)への対応。
+
 ### Fixed
 
 - `analyze --db` に guidgraph のグラフではないファイル(テキストファイル、ほかのアプリの SQLite データベースなど)を指定すると、確認なしで削除していた。中身があるそのようなファイルは、`--full` の有無にかかわらず変更せず、エラーで終了するようにした。読み取れないグラフ(破損、ロック中)も同様。古いスキーマのグラフは、これまでどおり自動で作り直す。 https://github.com/murnana/unity-guidgraph/pull/56

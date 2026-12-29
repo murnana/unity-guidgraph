@@ -24,7 +24,7 @@ Non-obvious facts about Unity's file formats and about how the analyzer handles 
 - Unity 6 **omits the importer section** from .meta files whose settings are all default — classify by extension first, importer as fallback.
 - Unity does not import path segments starting with `.` or ending with `~` (`Samples~`, `Documentation~`). The scanner skips them; otherwise package samples collide with their imported copies under `Assets/Samples/`.
 - `.asset` type: NativeFormatImporter `mainObjectFileID` 11400000 → ScriptableObject, 15600000 → TerrainData.
-- .meta files are standard single-document YAML and go through YamlDotNet whole. Exception: PluginImporter `platformData` has an empty block-mapping key (`: Any`) that makes `YamlStream.Load` throw — `MetaReferenceExtractor.ExtractFile` falls back to `RegexRefOracle` (refs get an empty property path).
+- .meta files are standard single-document YAML and go through YamlDotNet whole. A file YamlDotNet cannot parse falls back to `RegexRefOracle` in `MetaReferenceExtractor.ExtractFile` (refs get an empty property path). PluginImporter `platformData` has an empty block-mapping key (`: Any`) that needed this fallback before YamlDotNet 18.1.2.
 - .meta refs hang off a pseudo-object row (`file_id = 0, class_id = 0`; real anchors are never 0), created only when the .meta has refs.
 - Asset paths contain spaces, `&` and non-ASCII characters — handle paths Unicode-safely and NUL-separate them in shell pipelines.
 

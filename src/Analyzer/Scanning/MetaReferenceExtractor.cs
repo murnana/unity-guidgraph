@@ -13,10 +13,8 @@ namespace GuidGraph.Analyzer.Scanning;
 /// directive, no <c>--- !u!</c> headers), so the whole file goes through YamlDotNet.
 /// The file's own top-level <c>guid:</c> is a plain scalar, not the reference mapping
 /// shape, so the walk never picks it up.
-/// One dialect breaks YamlDotNet: PluginImporter's platformData contains an empty
-/// block-mapping key (<c>: Any</c>), for which the parser emits a key with no value
-/// event. Those files fall back to <see cref="RegexRefOracle"/> (its documented
-/// last-resort role), losing property paths but not references.
+/// A file YamlDotNet cannot parse falls back to <see cref="RegexRefOracle"/> (its
+/// documented last-resort role), losing property paths but not references.
 /// </remarks>
 public static class MetaReferenceExtractor
 {
