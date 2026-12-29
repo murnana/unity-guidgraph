@@ -127,7 +127,7 @@ jobs:
       # イミュータブルリリースは公開後にアセットを追加できないため、下書き(draft)で作成する。
       # 全アセットを添付したあと、最後の publish-release ジョブで公開する。
       - name: Release
-        uses: softprops/action-gh-release@v3.0.5
+        uses: softprops/action-gh-release@v3.1.0
         with:
           draft: true
           files: dist/*.zip
@@ -194,7 +194,7 @@ jobs:
           pattern: installer-*
           merge-multiple: true
           path: dist
-      - uses: softprops/action-gh-release@v3.0.5
+      - uses: softprops/action-gh-release@v3.1.0
         with:
           draft: true
           files: |
@@ -232,7 +232,7 @@ jobs:
             echo "- zip: \`$zip_name\`"
             echo "- sha256: \`$(cat "dist/$zip_name.sha256")\`"
           } >> "$GITHUB_STEP_SUMMARY"
-      - uses: softprops/action-gh-release@v3.0.5
+      - uses: softprops/action-gh-release@v3.1.0
         with:
           draft: true
           files: |
