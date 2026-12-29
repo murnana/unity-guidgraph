@@ -7,25 +7,39 @@
 
 ## [Unreleased]
 
-### Changed
-
-- **破壊的変更**: プロジェクト名を Unity Ariadne から GuidGraph に変更した。実行コマンドは `ariadne` から `guidgraph` に、環境変数は `ARIADNE_FIXTURES` / `ARIADNE_BIN` / `ARIADNE_RETENTION_DAYS` から `GUIDGRAPH_*` に、MCP サーバー名は `unity-ariadne` から `guidgraph` に、プラグイン名は `unity-ariadne` から `unity-guidgraph` に、名前空間とプロジェクト名は `UnityAriadne.*` から `GuidGraph.*` になった。スキルのコマンドは `/unity-guidgraph:search-graph` / `/unity-guidgraph:update-graph` になり、プラグインのデータディレクトリも変わるため、`graph.db` は新しい場所で作り直される。Windows インストーラーの UpgradeCode は変えていないため、旧版の上に上書きできる。
-- Claude Code プラグインの `plugin.json` から `version` を外した。アーリーアクセス版の marketplace が `develop` のコミットに追従できるようにするため。正式版の `version` は外部 marketplace のエントリにだけ書く。`release.yml` の `verify-plugin-version` ジョブは、タグとの一致ではなく `version` が無いことを検証する。
-
-### Fixed
-
-- `analyze --db` に guidgraph のグラフではないファイル(テキストファイル、ほかのアプリの SQLite データベースなど)を指定すると、確認なしで削除していた。中身があるそのようなファイルは、`--full` の有無にかかわらず変更せず、エラーで終了するようにした。読み取れないグラフ(破損、ロック中)も同様。古いスキーマのグラフは、これまでどおり自動で作り直す。
-
-## [0.3.0] - 2026-11-18
+## [0.3.0] - 2026-12-29
 
 ### Added
 
-- オントロジー検索を ariadne 本体に追加した。MCP ツール `search` と CLI コマンド `ariadne search`(同じ JSON のクエリと結果)で、出発点(アセット 1 つ、または種類・出どころ・パス・キーワードで絞ったアセット群)から、参照の種類・向き・ホップ数・終点の種類・パスを指定したステップをたどる。キーワードはファイル名・フォルダー名・C# の型名とメンバー名・XML ドキュメントコメント(日本語も可)と照合して関連の強い順に並べる。0 件のときは条件を段階的に緩め、結果ごとに根拠(参照経路、当たった手がかり、コメントの抜粋、宣言している型)と注記(Editor / Resources フォルダー、パッケージ由来など)、経路に出てくる関係の意味を返す。 https://github.com/murnana/unity-ariadne/pull/42
+- オントロジー検索を guidgraph 本体に追加した。MCP ツール `search` と CLI コマンド `guidgraph search`(同じ JSON のクエリと結果)で、出発点(アセット 1 つ、または種類・出どころ・パス・キーワードで絞ったアセット群)から、参照の種類・向き・ホップ数・終点の種類・パスを指定したステップをたどる。キーワードはファイル名・フォルダー名・C# の型名とメンバー名・XML ドキュメントコメント(日本語も可)と照合して関連の強い順に並べる。0 件のときは条件を段階的に緩め、結果ごとに根拠(参照経路、当たった手がかり、コメントの抜粋、宣言している型)と注記(Editor / Resources フォルダー、パッケージ由来など)、経路に出てくる関係の意味を返す。 https://github.com/murnana/unity-ariadne/pull/42
 - キーワードと `path_contains` の照合で、全角・半角(NFKC)、大文字・小文字、ひらがな・カタカナの違いを無視するようにした(`ぼす` / `ﾎﾞｽ` で `ボス` に当たる)。 https://github.com/murnana/unity-ariadne/pull/42
 - MCP ツール `describe_ontology`(プロジェクトに実在するアセットの種類と参照の種類、関係の意味・推移性・種類の組み合わせ、種類のカテゴリ)と `list_folders`(フォルダー構成と種類別のアセット数)を追加した。 https://github.com/murnana/unity-ariadne/pull/42
 - MCP ツール `search_nodes` に、アセットの種類(`type`)・出どころ(`source`)での絞り込みと、どこからも参照されていないアセットだけを返す `unreferenced` を追加した。`query` は省略できるようになった。 https://github.com/murnana/unity-ariadne/pull/42
-- `analyze` が C# の型宣言と、XML ドキュメントコメント(`<summary>` / `<remarks>`)付きのメンバーを新しい `code_symbols` テーブルに記録するようにした。memory.jsonl ではスクリプトのエンティティに `declares class X: <要約>` の observation として出力する。**スキーマを v3 に上げたため、既存の `graph.db` は次の `analyze` でフル再構築される。** https://github.com/murnana/unity-ariadne/pull/42
-- 質問を `search` のクエリに直して呼び出し、根拠を添えて答える `search-graph` スキル(`/unity-ariadne:search-graph`)を追加した。 https://github.com/murnana/unity-ariadne/pull/42
+- `analyze` が C# の型宣言と、XML ドキュメントコメント(`<summary>` / `<remarks>`)付きのメンバーを新しい `code_symbols` テーブルに記録するようにした。memory.jsonl ではスクリプトのエンティティに `declares class X: <要約>` の observation として出力する。 https://github.com/murnana/unity-ariadne/pull/42
+- 質問を `search` のクエリに直して呼び出し、根拠を添えて答える `search-graph` スキル(`/unity-guidgraph:search-graph`)を追加した。 https://github.com/murnana/unity-ariadne/pull/42
+- MCP ツール `summarize_project`(プロジェクト全体の概要)、`expanded_count`(Prefab / Scene を展開したときの数)、`unreachable`(起点のどこからもたどれないアセット)を追加した。 https://github.com/murnana/unity-guidgraph/pull/57
+- `find_references` に要約モードを、`list_unresolved` に `limit`(既定 20)と、参照先が含まれていそうなパッケージの推定を追加した。`search` の結果の Prefab には、ラッパーか末端かを示す `role` が付く。 https://github.com/murnana/unity-guidgraph/pull/57
+- MCP ツールの各応答に、グラフの鮮度を示す `meta` を追加した。`serve --project` で対象の Unity プロジェクトを指定できる。 https://github.com/murnana/unity-guidgraph/pull/57
+- 初めて使う人向けの入門マニュアル(Windows 版 / macOS 版)、FAQ、アンインストール手順を追加した。 https://github.com/murnana/unity-guidgraph/pull/57
+
+### Changed
+
+- **破壊的変更**: プロジェクト名を Unity Ariadne から GuidGraph に変更した。実行コマンドは `ariadne` から `guidgraph` に、環境変数は `ARIADNE_FIXTURES` / `ARIADNE_BIN` / `ARIADNE_RETENTION_DAYS` から `GUIDGRAPH_*` に、MCP サーバー名は `unity-ariadne` から `guidgraph` に、プラグイン名は `unity-ariadne` から `unity-guidgraph` に、名前空間とプロジェクト名は `UnityAriadne.*` から `GuidGraph.*` になった。スキルのコマンドは `/unity-guidgraph:search-graph` / `/unity-guidgraph:update-graph` になり、プラグインのデータディレクトリも変わるため、`graph.db` は新しい場所で作り直される。Windows インストーラーの UpgradeCode は変えていないため、旧版の上に上書きできる。 https://github.com/murnana/unity-guidgraph/pull/54
+- **データベースのスキーマを v4 に上げた。** 展開数の集計に使う `placements` / `placement_removals` テーブルを追加した。0.2.0 で作った `graph.db` は、次の `analyze` でフル再構築される。 https://github.com/murnana/unity-guidgraph/pull/57
+- 本体を読まない種類のアセットは、`parsed: false` として区別して返すようにした。 https://github.com/murnana/unity-guidgraph/pull/57
+- MCP のトークン消費を減らすため、`search` の出力をツール出力の上限内に収め、ツール定義を短くした。 https://github.com/murnana/unity-guidgraph/pull/57
+- リファレンス文書を `docs/manual/reference/` に移し、ソースからのセットアップ手順(`claude-code-setup.md`)は削除した。 https://github.com/murnana/unity-guidgraph/pull/57
+- Claude Code プラグインの `plugin.json` から `version` を外した。アーリーアクセス版の marketplace が `develop` のコミットに追従できるようにするため。正式版の `version` は外部 marketplace のエントリにだけ書く。`release.yml` の `verify-plugin-version` ジョブは、タグとの一致ではなく `version` が無いことを検証する。 https://github.com/murnana/unity-guidgraph/pull/44
+- 依存ライブラリを更新した: Microsoft.Data.Sqlite 10.0.14 → 11.0.1、SQLitePCLRaw.bundle_e_sqlite3 3.0.3 → 3.0.5、Microsoft.Extensions.Hosting 10.0.14 → 11.0.1、ModelContextProtocol 2.3.0 → 2.4.0、Microsoft.CodeAnalysis.CSharp 5.9.0 → 5.12.0。
+
+### Security
+
+- YamlDotNet を 18.1.0 から 18.1.2 に更新した。深くネストしたノードでスタックを使い果たす脆弱性(深刻度 high)への対応。
+
+### Fixed
+
+- `analyze --db` に guidgraph のグラフではないファイル(テキストファイル、ほかのアプリの SQLite データベースなど)を指定すると、確認なしで削除していた。中身があるそのようなファイルは、`--full` の有無にかかわらず変更せず、エラーで終了するようにした。読み取れないグラフ(破損、ロック中)も同様。古いスキーマのグラフは、これまでどおり自動で作り直す。 https://github.com/murnana/unity-guidgraph/pull/56
+- Claude Code プラグインで、Windows のロックファイル作成が一時的に失敗したときは再試行するようにした。
 
 ## [0.2.0] - 2026-11-14
 
@@ -66,8 +80,8 @@
 
 - macOS 向け pkg をリリースワークフローでビルドすると `installer/macos/build-pkg.sh` が `Permission denied` で失敗していたのを修正した。 https://github.com/murnana/unity-ariadne/pull/25
 
-[Unreleased]: https://github.com/murnana/unity-ariadne/compare/v0.3.0...HEAD
-[0.3.0]: https://github.com/murnana/unity-ariadne/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/murnana/unity-ariadne/compare/v0.1.3...v0.2.0
-[0.1.3]: https://github.com/murnana/unity-ariadne/compare/v0.1.2...v0.1.3
-[0.1.2]: https://github.com/murnana/unity-ariadne/compare/v0.1.0...v0.1.2
+[Unreleased]: https://github.com/murnana/unity-guidgraph/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/murnana/unity-guidgraph/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/murnana/unity-guidgraph/compare/v0.1.3...v0.2.0
+[0.1.3]: https://github.com/murnana/unity-guidgraph/compare/v0.1.2...v0.1.3
+[0.1.2]: https://github.com/murnana/unity-guidgraph/compare/v0.1.0...v0.1.2

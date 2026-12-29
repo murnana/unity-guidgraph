@@ -83,7 +83,7 @@ public class MetaReferenceExtractorTests
     }
 
     // PluginImporter's platformData contains an empty block-mapping key (`: Any`);
-    // YamlDotNet emits a key with no value event and the node tree cannot be built.
+    // YamlDotNet before 18.1.2 could not build the node tree for it.
     private const string EmptyKeyMeta =
         """
         fileFormatVersion: 2
@@ -98,14 +98,19 @@ public class MetaReferenceExtractorTests
         """;
 
     [Fact]
-    public void EmptyBlockMappingKeyThrowsInStrictMode() =>
-        Assert.ThrowsAny<Exception>(() => MetaReferenceExtractor.Extract(new StringReader(EmptyKeyMeta)));
+    public void EmptyBlockMappingKeyIsParsedInStrictMode()
+    {
+        var reference = Assert.Single(MetaReferenceExtractor.Extract(new StringReader(EmptyKeyMeta)));
+        Assert.Equal("PluginImporter.script", reference.PropertyPath);
+        Assert.Equal(11500000, reference.FileId);
+    }
 
     [Fact]
     public void UnparsableMetaFallsBackToRegexOracle()
     {
         var path = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName() + ".meta");
-        File.WriteAllText(path, EmptyKeyMeta);
+        // An unclosed flow sequence is invalid for any YAML parser.
+        File.WriteAllText(path, EmptyKeyMeta + "\n  broken: [");
         try
         {
             var refs = MetaReferenceExtractor.ExtractFile(path, out var usedRegexFallback);
