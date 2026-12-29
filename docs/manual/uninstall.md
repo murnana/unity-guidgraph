@@ -33,7 +33,7 @@ claude plugin uninstall unity-guidgraph@murnana-claude-code-plugin --keep-data
 
 1. Claude Code をすべて終了します。
 2. 「設定」を開き、「アプリ」の「インストールされているアプリ」を開きます。【要確認:画面の表示】
-3. 一覧の「GuidGraph」で「アンインストール」を選びます。【要確認:画面の表示】
+3. 一覧の「GuidGraph」で「アンインストール」を選びます。
 4. 画面の案内に従って進めます。管理者の許可を求められた場合は、許可します。【要確認:表示される画面】
 5. PowerShell を閉じて開き直し、次の命令を入力します。`guidgraph` が見つからないという内容が表示されれば、消えています。【要確認:表示される文】
 
