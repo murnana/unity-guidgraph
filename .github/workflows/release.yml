@@ -22,22 +22,22 @@ on:
 permissions: {}
 
 jobs:
-  # plugin.json の version がタグと一致しているか検証する。
-  # 外部 marketplace がこのタグ(または添付 zip)を参照するため、ずれると別バージョンを配ってしまう。
+  # plugin.json に version が無いことを検証する。
+  # Claude Code は plugin.json の version を marketplace のエントリより優先するため、
+  # 書いてあるとアーリーアクセス版(develop 追従)がその値に固定され、更新が届かなくなる。
+  # 正式版の version は外部 marketplace のエントリにだけ書く。
   verify-plugin-version:
     if: github.ref_type == 'tag'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Check plugin.json version matches the tag
+      - uses: actions/checkout@v7.0.1
+      - name: Check plugin.json has no version
         run: |
           set -euo pipefail
-          expected="${GITHUB_REF_NAME#v}"
-          actual="$(jq -r .version claude-plugins/.claude-plugin/plugin.json)"
-          if [ "$actual" != "$expected" ]; then
-            echo "::error file=claude-plugins/.claude-plugin/plugin.json::version ($actual) がタグ ($expected) と一致しません。plugin.json の version を更新してから、タグを打ち直してください。"
+          if [ "$(jq 'has("version")' claude-plugins/.claude-plugin/plugin.json)" = "true" ]; then
+            echo "::error file=claude-plugins/.claude-plugin/plugin.json::version を書かないでください。アーリーアクセス版が固定されます。version は外部 marketplace のエントリにだけ書きます。"
             exit 1
           fi
 
@@ -53,12 +53,12 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: 10.0.x
       - name: Build src/Analyzer (pulls in src/Graph as a project reference)
-        run: dotnet build src/Analyzer/UnityAriadne.Analyzer.csproj --configuration Release
+        run: dotnet build src/Analyzer/GuidGraph.Analyzer.csproj --configuration Release
       - name: Smoke test (exercises the native SQLite path end to end)
         shell: bash
         run: |
@@ -76,8 +76,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: 10.0.x
 
@@ -85,7 +85,7 @@ jobs:
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
-          staging="$RUNNER_TEMP/unity-ariadne-${version}"
+          staging="$RUNNER_TEMP/guidgraph-${version}"
           mkdir -p "$staging/src"
           cp -R src/Analyzer src/Graph "$staging/src/"
           cp LICENSE THIRD-PARTY-NOTICES.md installer/NOTICE.txt "$staging/"
@@ -113,21 +113,21 @@ jobs:
             .github/release-usage-template.md > "$staging/USAGE.md"
 
       - name: Verify the staged (version-stamped) zip contents actually build
-        run: dotnet build "$RUNNER_TEMP/unity-ariadne-${GITHUB_REF_NAME#v}/src/Analyzer/UnityAriadne.Analyzer.csproj" --configuration Release
+        run: dotnet build "$RUNNER_TEMP/guidgraph-${GITHUB_REF_NAME#v}/src/Analyzer/GuidGraph.Analyzer.csproj" --configuration Release
 
       - name: Zip
         run: |
           set -euo pipefail
           version="${GITHUB_REF_NAME#v}"
-          staging="$RUNNER_TEMP/unity-ariadne-${version}"
+          staging="$RUNNER_TEMP/guidgraph-${version}"
           find "$staging" -type d \( -name bin -o -name obj \) -prune -exec rm -rf {} +
           mkdir -p dist
-          (cd "$RUNNER_TEMP" && zip -r "$OLDPWD/dist/unity-ariadne-${version}-src.zip" "unity-ariadne-${version}")
+          (cd "$RUNNER_TEMP" && zip -r "$OLDPWD/dist/guidgraph-${version}-src.zip" "guidgraph-${version}")
 
       # イミュータブルリリースは公開後にアセットを追加できないため、下書き(draft)で作成する。
       # 全アセットを添付したあと、最後の publish-release ジョブで公開する。
       - name: Release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@v3.1.0
         with:
           draft: true
           files: dist/*.zip
@@ -148,14 +148,14 @@ jobs:
       # タグ push のときはタグ名、手動実行のときは入力値。先頭の v は取り除く。
       RAW_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || inputs.version }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: 10.0.x
       - name: Build MSI
         shell: pwsh
         run: ./installer/windows/build.ps1 -Version "$($env:RAW_VERSION.TrimStart('v'))" -OutDir dist
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: installer-msi
           path: dist/*.msi
@@ -168,13 +168,13 @@ jobs:
     env:
       RAW_VERSION: ${{ github.ref_type == 'tag' && github.ref_name || inputs.version }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-dotnet@v6.1.0
         with:
           dotnet-version: 10.0.x
       - name: Build pkg
         run: ./installer/macos/build-pkg.sh osx-arm64 "${RAW_VERSION#v}" dist
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: installer-pkg
           path: dist/*.pkg
@@ -189,12 +189,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/download-artifact@v8.0.2
         with:
           pattern: installer-*
           merge-multiple: true
           path: dist
-      - uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+      - uses: softprops/action-gh-release@v3.1.0
         with:
           draft: true
           files: |
@@ -214,7 +214,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
       - name: Package plugin
         run: |
           set -euo pipefail
@@ -223,7 +223,7 @@ jobs:
           mkdir -p "$staging" dist
           cp -R claude-plugins/. "$staging/"
           cp LICENSE "$staging/"
-          zip_name="unity-ariadne-${version}-claude-plugin.zip"
+          zip_name="guidgraph-${version}-claude-plugin.zip"
           (cd "$staging" && zip -r -X "$GITHUB_WORKSPACE/dist/$zip_name" .)
           (cd dist && sha256sum "$zip_name" | awk '{print $1}' > "$zip_name.sha256")
           {
@@ -232,7 +232,7 @@ jobs:
             echo "- zip: \`$zip_name\`"
             echo "- sha256: \`$(cat "dist/$zip_name.sha256")\`"
           } >> "$GITHUB_STEP_SUMMARY"
-      - uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+      - uses: softprops/action-gh-release@v3.1.0
         with:
           draft: true
           files: |

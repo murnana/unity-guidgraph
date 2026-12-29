@@ -1,11 +1,11 @@
-using UnityAriadne.Analyzer.Code;
-using UnityAriadne.Analyzer.Json;
-using UnityAriadne.Analyzer.Scanning;
-using UnityAriadne.Analyzer.Settings;
-using UnityAriadne.Analyzer.Yaml;
-using UnityAriadne.Graph;
+using GuidGraph.Analyzer.Code;
+using GuidGraph.Analyzer.Json;
+using GuidGraph.Analyzer.Scanning;
+using GuidGraph.Analyzer.Settings;
+using GuidGraph.Analyzer.Yaml;
+using GuidGraph.Graph;
 
-namespace UnityAriadne.Analyzer.Storage;
+namespace GuidGraph.Analyzer.Storage;
 
 /// <summary>
 /// Writes one full analysis pass — GUID dictionary (1a), YAML objects and refs (1b/1c),
@@ -65,6 +65,7 @@ public static class GraphBuilder
         WriteProjectSettings(projectRoot, writer, assetIds, summary);
         WriteCodeRefs(projectRoot, dictionary, writer, assetIds, summary);
 
+        writer.RebuildPlacements();
         writer.Commit();
         return summary;
     }
@@ -115,6 +116,21 @@ public static class GraphBuilder
         summary.NonLiteralResourceLoadCount = result.NonLiteralResourceLoadCount;
         summary.UnresolvedAddressablesLoadCount = result.UnresolvedAddressablesLoadCount;
         summary.NonLiteralAddressablesLoadCount = result.NonLiteralAddressablesLoadCount;
+
+        // Types always, members only when documented (schema v3). Part of the code layer:
+        // rewritten wholesale together with the code refs.
+        foreach (var script in result.Symbols)
+        {
+            foreach (var symbol in script.Symbols)
+            {
+                writer.AddCodeSymbol(assetIds[script.Guid], symbol.Symbol, symbol.Kind, symbol.Doc);
+                summary.CodeSymbolCount++;
+                if (symbol.Doc is not null)
+                {
+                    summary.DocumentedSymbolCount++;
+                }
+            }
+        }
 
         foreach (var script in result.Scripts)
         {

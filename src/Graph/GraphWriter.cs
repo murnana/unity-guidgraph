@@ -1,6 +1,6 @@
 using Microsoft.Data.Sqlite;
 
-namespace UnityAriadne.Graph;
+namespace GuidGraph.Graph;
 
 /// <summary>
 /// Bulk-insert half of <see cref="GraphDatabase"/> (Phase 1e): one transaction over the
@@ -20,6 +20,7 @@ public sealed class GraphWriter : IDisposable
     private readonly SqliteCommand _deleteAssetObjects;
     private readonly SqliteCommand _deleteAsset;
     private readonly SqliteCommand _setSettingsFile;
+    private readonly SqliteCommand _insertCodeSymbol;
     private bool _committed;
 
     internal GraphWriter(SqliteConnection connection)
@@ -47,6 +48,9 @@ public sealed class GraphWriter : IDisposable
         _deleteAsset = Prepare(connection,
             "DELETE FROM assets WHERE id = $id",
             "$id");
+        _insertCodeSymbol = Prepare(connection,
+            "INSERT INTO code_symbols (asset_id, symbol, kind, doc) VALUES ($assetId, $symbol, $kind, $doc)",
+            "$assetId", "$symbol", "$kind", "$doc");
         _setSettingsFile = Prepare(connection,
             "INSERT OR REPLACE INTO settings_files (path, file_hash) VALUES ($path, $fileHash)",
             "$path", "$fileHash");
@@ -71,6 +75,13 @@ public sealed class GraphWriter : IDisposable
     {
         SetParameters(_insertRef, fromObjectId, toGuid, toFileId, propertyPath, refKind);
         _insertRef.ExecuteNonQuery();
+    }
+
+    /// <summary>Adds one code_symbols row (a declared type, or a documented member) of a script.</summary>
+    public void AddCodeSymbol(long assetId, string symbol, string kind, string? doc)
+    {
+        SetParameters(_insertCodeSymbol, assetId, symbol, kind, doc);
+        _insertCodeSymbol.ExecuteNonQuery();
     }
 
     /// <summary>Rewrites an existing assets row in place (rename, resolve, unresolve).</summary>
@@ -108,7 +119,7 @@ public sealed class GraphWriter : IDisposable
     public void ClearSettingsFiles() => Execute("DELETE FROM settings_files");
 
     /// <summary>
-    /// Deletes every Phase 2 MonoScript object (and its refs) so the code layer can be
+    /// Deletes every Phase 2 MonoScript object (and its refs) and every code_symbols row so the code layer can be
     /// rewritten wholesale — code-ref resolution is global (declared-type index,
     /// Resources/ path set), so it is never updated per file.
     /// </summary>
@@ -124,6 +135,7 @@ public sealed class GraphWriter : IDisposable
               SELECT o.id FROM objects o
               JOIN assets a ON a.id = o.asset_id
               WHERE o.file_id = 11500000 AND o.class_id = 115 AND a.asset_type = 'Script');
+            DELETE FROM code_symbols;
             """);
     }
 
@@ -138,6 +150,54 @@ public sealed class GraphWriter : IDisposable
             DELETE FROM assets
             WHERE source IN ('Unresolved', 'BuiltIn')
               AND NOT EXISTS (SELECT 1 FROM refs r WHERE r.to_guid = assets.guid)
+            """);
+    }
+
+    /// <summary>
+    /// Rebuilds placements and placement_removals (N-8) from the raw refs. They are derived data, so every
+    /// analyze and every update recomputes them wholesale: that keeps an incremental update equal to a full
+    /// rebuild without any per-file bookkeeping. Call it after all objects and refs are written.
+    /// </summary>
+    public void RebuildPlacements()
+    {
+        Execute("DELETE FROM placements");
+        Execute("DELETE FROM placement_removals");
+
+        // contain: PrefabInstance (class 1001) -> its source prefab.
+        Execute(
+            """
+            INSERT INTO placements (from_guid, to_guid, role, instances)
+            SELECT a.guid, r.to_guid, 'contain', COUNT(DISTINCT o.id)
+            FROM refs r JOIN objects o ON o.id = r.from_object_id JOIN assets a ON a.id = o.asset_id
+            WHERE o.class_id = 1001 AND r.property_path = 'm_SourcePrefab' AND r.to_guid IS NOT NULL
+            GROUP BY a.guid, r.to_guid
+            """);
+
+        // use: every other reference to another asset. A PrefabInstance's own bookkeeping refs (source prefab,
+        // modification targets, removed objects/components) point at the prefab it instantiates, not at a use.
+        Execute(
+            """
+            INSERT INTO placements (from_guid, to_guid, role, instances)
+            SELECT a.guid, r.to_guid, 'use', COUNT(DISTINCT o.id)
+            FROM refs r JOIN objects o ON o.id = r.from_object_id JOIN assets a ON a.id = o.asset_id
+            WHERE r.to_guid IS NOT NULL AND r.to_guid <> a.guid AND r.ref_kind <> 'corresponding_source'
+              AND NOT (o.class_id = 1001 AND (r.property_path = 'm_SourcePrefab'
+                       OR r.property_path LIKE '%.target'
+                       OR r.property_path LIKE 'm!_Modification.m!_Removed%' ESCAPE '!'))
+            GROUP BY a.guid, r.to_guid
+            """);
+
+        Execute(
+            """
+            INSERT OR IGNORE INTO placement_removals (from_guid, to_guid, instance_file_id, target_kind, target_file_id)
+            SELECT a.guid, r.to_guid, o.file_id,
+                   CASE WHEN r.property_path LIKE 'm!_Modification.m!_RemovedComponents%' ESCAPE '!'
+                        THEN 'component' ELSE 'object' END,
+                   r.to_file_id
+            FROM refs r JOIN objects o ON o.id = r.from_object_id JOIN assets a ON a.id = o.asset_id
+            WHERE o.class_id = 1001 AND r.to_guid IS NOT NULL
+              AND (r.property_path LIKE 'm!_Modification.m!_RemovedComponents[%' ESCAPE '!'
+                   OR r.property_path LIKE 'm!_Modification.m!_RemovedGameObjects[%' ESCAPE '!')
             """);
     }
 
